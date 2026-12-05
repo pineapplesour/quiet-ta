@@ -185,11 +185,22 @@ def make_tools(state: State, event: dict, now: dt.datetime) -> list:
     @tool
     @_locked(state)
     def notify_user(message: str, evidence: str, item_ids: list[str], urgent: bool = False,
-                    release_queued: Optional[list[str]] = None) -> str:
+                    release_queued: Optional[list[str]] = None, own_times_ok: bool = False) -> str:
         """사용자 휴대폰으로 알림을 보낸다. message 는 결론 한 줄(+필요하면 다음 할 일 한 줄), evidence 는 근거 원문 경로.
         방해금지 시간이면 코드가 자동으로 아침 알림 대기열에 넣는다(urgent=True 이고 관련 마감·시험이 24시간 안일 때만 예외).
-        이미 보낸 알림과 같은 내용이면 보내지 않는다. 대기열 알림을 이번 알림에 합쳐 보냈다면 그 알림 id 를 release_queued 에 넣는다."""
+        이미 보낸 알림과 같은 내용이면 보내지 않는다. 대기열 알림을 이번 알림에 합쳐 보냈다면 그 알림 id 를 release_queued 에 넣는다.
+        보내기 전에 코드가 message 속 날짜·시각을 원문·장부·캘린더와 대조한다. 근거 없는 값이 있으면 보내지 않고 돌려준다.
+        원문에 없는 시각을 조교가 직접 권하는 것(예: '21:00 전 제출 권장')이면 own_times_ok=true 로 다시 부른다."""
         prof = state.profile
+        # 사실 점검(보내기 전): 지어낸 날짜·시각이 사용자에게 나가지 않게 막는다
+        if not own_times_ok:
+            from .agent import fact_check
+            bad = fact_check(state, "", [{"id": "draft", "message": message}])["unverified"]
+            if bad:
+                toks = ", ".join(b["token"].lstrip("DT") for b in bad)
+                state.log("notification_blocked", event_id=eid, message=message, unverified=[b["token"] for b in bad])
+                return (f"보내지 않음: 알림 속 날짜·시각 {toks} 이(가) 원문·장부·캘린더 어디에도 없습니다. "
+                        "원문·장부를 다시 확인해 고쳐 보내세요. 조교가 직접 권하는 시각이면 own_times_ok=true.")
         # 중복 알림 차단(최근 72시간, 같은 항목 + 문장 유사도)
         releasing = set(release_queued or [])
         for n in state.notifications():

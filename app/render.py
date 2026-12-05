@@ -162,7 +162,9 @@ def report_html(st: State, title_suffix: str = "") -> str:
                  f"<div>{_esc(n['message'])}</div><div class=mut>근거: {_esc(n['evidence'])}</div></div>")
     blocked = st.logs("notification_blocked")
     for b in blocked:
-        h.append(f"<div class=note><div class=mut>보내지 않음(중복 차단, {_esc(b['event_id'])}): {_esc(b['duplicate_of'])}와 유사도 {b['similarity']}</div><div>{_esc(b['message'])}</div></div>")
+        why = (f"중복 차단, {_esc(b['event_id'])}): {_esc(b['duplicate_of'])}와 유사도 {b['similarity']}" if b.get("duplicate_of")
+               else f"사실 점검 차단, {_esc(b['event_id'])}): 근거 없는 날짜·시각 {_esc(', '.join(t.lstrip('DT') for t in b.get('unverified', [])))}")
+        h.append(f"<div class=note><div class=mut>보내지 않음({why}</div><div>{_esc(b['message'])}</div></div>")
     h.append("</div>")
 
     # 초안
