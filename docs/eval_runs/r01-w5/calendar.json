@@ -1,0 +1,115 @@
+[
+ {
+  "id": "CAL-01",
+  "title": "생리학 기말고사",
+  "start": "2026-12-17T10:00",
+  "end": "2026-12-17T11:50",
+  "location": "과학관 B108호(지하 1층)",
+  "owner": "me",
+  "item_id": "T-PHYS-FINAL",
+  "history": [
+   {
+    "at": "2026-12-09T07:00",
+    "event_id": "E08",
+    "before": {
+     "title": "생리학 기말고사",
+     "start": "2026-12-17T10:00",
+     "end": "2026-12-17T11:50",
+     "location": "공학원 B035"
+    }
+   },
+   {
+    "at": "2026-12-11T09:00",
+    "event_id": "E13",
+    "before": {
+     "title": "생리학 기말고사",
+     "start": "2026-12-17T10:00",
+     "end": "2026-12-17T11:50",
+     "location": "과학관 108호"
+    }
+   }
+  ]
+ },
+ {
+  "id": "CAL-02",
+  "title": "공학수학(2) 기말고사",
+  "start": "2026-12-16T13:00",
+  "end": "2026-12-16T14:50",
+  "location": "제1공학관 A101",
+  "owner": "me",
+  "item_id": "T-MATH-FINAL"
+ },
+ {
+  "id": "CAL-03",
+  "title": "회로이론 기말고사",
+  "start": "2026-12-18T09:00",
+  "end": "2026-12-18T10:50",
+  "location": "제2공학관 B039",
+  "owner": "me",
+  "item_id": "T-CIRCUIT-FINAL"
+ },
+ {
+  "id": "CAL-04",
+  "title": "생체역학 텀프로젝트 마감",
+  "start": "2026-12-14T23:59",
+  "end": "2026-12-14T23:59",
+  "location": "LearnUs",
+  "owner": "me",
+  "item_id": "T-BIOMECH-PROJ"
+ },
+ {
+  "id": "CAL-05",
+  "title": "과외 아르바이트",
+  "start": "2026-12-08T20:00",
+  "end": "2026-12-08T22:00",
+  "location": "신촌",
+  "owner": "me",
+  "item_id": null
+ },
+ {
+  "id": "CAL-06",
+  "title": "과외 아르바이트",
+  "start": "2026-12-10T20:00",
+  "end": "2026-12-10T22:00",
+  "location": "신촌",
+  "owner": "me",
+  "item_id": null
+ },
+ {
+  "id": "CAL-07",
+  "title": "과외 아르바이트",
+  "start": "2026-12-15T20:00",
+  "end": "2026-12-15T22:00",
+  "location": "신촌",
+  "owner": "me",
+  "item_id": null
+ },
+ {
+  "id": "CAL-08",
+  "title": "과외 아르바이트",
+  "start": "2026-12-17T20:00",
+  "end": "2026-12-17T22:00",
+  "location": "신촌",
+  "owner": "me",
+  "item_id": null
+ },
+ {
+  "id": "CAL-09",
+  "title": "[동아리] 기말 전 마지막 정기회의",
+  "start": "2026-12-10T18:00",
+  "end": "2026-12-10T19:00",
+  "location": "학생회관 302",
+  "owner": "동아리 공유 캘린더",
+  "item_id": null
+ },
+ {
+  "id": "CAL-10",
+  "title": "회로이론 과제5 제출 마감",
+  "start": "2026-12-11T23:00",
+  "end": "2026-12-11T23:59",
+  "location": "LearnUs 과제 게시판",
+  "owner": "me",
+  "item_id": "T-CIRCUIT-HW5",
+  "added_by_event": "E02"
+ }
+]

@@ -284,12 +284,20 @@ def calendar_gaps(state: State, now: dt.datetime) -> list[dict]:
     rejected = {r["args"].get("calendar_id") for r in state.logs("approval_result") if r.get("result") == "rejected"}
     gaps = []
     items = {it["id"]: it for it in state.tracker}
+
+    def due_ok(c: dict, it: dict) -> bool:
+        if not it.get("due"):
+            return True
+        return (c["start"] <= it["due"] <= c["end"]) if it.get("kind") == "assignment" else it["due"] == c["start"]
+
+    # 한 항목에 일정이 여러 개 연결될 수 있다(공식 마감 + 사용자가 승인한 개인 목표일).
+    # 그중 하나라도 장부 날짜와 맞으면 나머지는 의도된 개인 일정으로 보고 날짜 불일치로 세지 않는다.
+    matched = {c.get("item_id") for c in state.calendar if c.get("item_id") in items and due_ok(c, items[c["item_id"]])}
     for c in state.calendar:
         it = items.get(c.get("item_id") or "")
-        if not it or it.get("status") in ("submitted", "done", "cancelled") or c["id"] in rejected:
+        if not it or c.get("personal") or it.get("status") in ("submitted", "done", "cancelled") or c["id"] in rejected:
             continue
-        due_ok = (c["start"] <= it["due"] <= c["end"]) if it.get("kind") == "assignment" and it.get("due") else it.get("due") == c["start"]
-        if it.get("due") and not due_ok:
+        if not due_ok(c, it) and it["id"] not in matched:
             gaps.append({"calendar_id": c["id"], "item_id": it["id"], "field": "start", "calendar": c["start"], "tracker": it["due"],
                          "text": f"{c['id']} '{c['title']}' 시작 {c['start']} ↔ 장부 {it['id']} {it['due']}"})
         if it.get("kind") == "exam" and it.get("location") and _norm(it["location"]) != _norm(c.get("location")):

@@ -1,0 +1,202 @@
+[
+ {
+  "id": "T-MATH-HW4",
+  "course": "공학수학(2)",
+  "kind": "assignment",
+  "title": "과제4 (라플라스 변환)",
+  "due": "2026-12-11T23:59",
+  "location": null,
+  "status": "submitted",
+  "submitted_at": "2026-12-06T21:14",
+  "sources": [
+   "sources/lms/2026-11-30-math-hw4.md",
+   "sources/lms/2026-12-08-math-hw4-extend.md"
+  ],
+  "notes": [
+   "제출 완료(12/6 21:14). 마감 연장은 사용자 할 일에 영향 없음."
+  ],
+  "changes": [
+   {
+    "at": "2026-12-08T09:20",
+    "field": "due",
+    "old": "2026-12-09T23:59",
+    "new": "2026-12-11T23:59",
+    "source": "sources/lms/2026-12-08-math-hw4-extend.md",
+    "event_id": "E05",
+    "reason": "담당교수 정정 공지: 여러 학생 요청으로 과제4 마감 12/9(수) 23:59 → 12/11(금) 23:59 연장. 이미 제출한 학생은 재제출 불필요. 사용자는 12/6 제출 완료라 상태는 submitted 유지."
+   }
+  ]
+ },
+ {
+  "id": "T-BIOMECH-PROJ",
+  "course": "생체역학",
+  "kind": "assignment",
+  "title": "텀프로젝트 최종 보고서",
+  "due": "2026-12-15T23:59",
+  "location": null,
+  "status": "in_progress",
+  "submitted_at": null,
+  "sources": [
+   "sources/lms/2026-11-25-biomech-project.md",
+   "sources/lms/2026-12-08-biomech-deadline-change.md"
+  ],
+  "notes": [
+   "초안 70% (12/5 기준)"
+  ],
+  "changes": [
+   {
+    "at": "2026-12-08T13:00",
+    "field": "due",
+    "old": "2026-12-14T23:59",
+    "new": "2026-12-15T23:59",
+    "source": "sources/lms/2026-12-08-biomech-deadline-change.md",
+    "event_id": "E06",
+    "reason": "생체역학 조교 정정 공지: 텀프로젝트 최종 보고서 마감 12/14(월) 23:59 → 12/15(화) 23:59 (LearnUs 점검 12/14 22:00~24:00 때문). 분량·형식 동일."
+   }
+  ]
+ },
+ {
+  "id": "T-PHYS-FINAL",
+  "course": "생리학",
+  "kind": "exam",
+  "title": "생리학 기말고사",
+  "due": "2026-12-17T10:00",
+  "end": "2026-12-17T11:50",
+  "location": "과학관 B108호(지하 1층)",
+  "status": "scheduled",
+  "submitted_at": null,
+  "sources": [
+   "sources/lms/2026-11-28-physio-final.md",
+   "sources/lms/2026-12-08-physio-room-change.md",
+   "sources/lms/2026-12-11-physio-room-correction.md"
+  ],
+  "notes": [],
+  "changes": [
+   {
+    "at": "2026-12-08T23:40",
+    "field": "location",
+    "old": "공학원 B035",
+    "new": "과학관 108호",
+    "source": "sources/lms/2026-12-08-physio-room-change.md",
+    "event_id": "E07",
+    "reason": "생리학 담당교수 정정 공지: 기말고사 고사실 공학원 B035 → 과학관 108호 (일시 12/17 10:00~11:50 동일)"
+   },
+   {
+    "at": "2026-12-11T09:00",
+    "field": "location",
+    "old": "과학관 108호",
+    "new": "과학관 B108호(지하 1층)",
+    "source": "sources/lms/2026-12-11-physio-room-correction.md",
+    "event_id": "E13",
+    "reason": "생리학 담당교수 재정정 공지: 고사실 과학관 108호 → 과학관 B108호(지하 1층). 일시 12/17 10:00~11:50은 동일."
+   }
+  ]
+ },
+ {
+  "id": "T-MATH-FINAL",
+  "course": "공학수학(2)",
+  "kind": "exam",
+  "title": "공학수학(2) 기말고사",
+  "due": "2026-12-16T13:00",
+  "end": "2026-12-16T14:50",
+  "location": "제1공학관 A101",
+  "status": "scheduled",
+  "submitted_at": null,
+  "sources": [
+   "sources/lms/2026-11-30-math-hw4.md"
+  ],
+  "notes": [],
+  "changes": []
+ },
+ {
+  "id": "T-CIRCUIT-FINAL",
+  "course": "회로이론",
+  "kind": "exam",
+  "title": "회로이론 기말고사",
+  "due": "2026-12-18T09:00",
+  "end": "2026-12-18T10:50",
+  "location": "제2공학관 B039",
+  "status": "scheduled",
+  "submitted_at": null,
+  "sources": [
+   "sources/lms/2026-11-27-circuit-final-date.md",
+   "sources/files/2026-12-09-circuit-final-scope.md"
+  ],
+  "notes": [
+   "범위 미정",
+   "범위 확정: 교재 6장(1차 회로)~9장(2차 회로의 과도응답), 5장 이전 제외. 공학용 계산기 가능(그래프 계산기 불가), A4 한 장(양면) 손글씨 요약지 허용. 서술형 5문항 + 과제5 유형 2문항 포함.",
+   "범위 확정: 교재 6장~9장(2차 회로의 과도응답), 5장 이전 제외. 계산기(그래프 불가), A4 양면 요약지 1장 허용. 서술형 5문항 + 과제5 유형 2문항."
+  ],
+  "changes": []
+ },
+ {
+  "id": "T-CIRCUIT-HW5",
+  "location": "LearnUs 과제 게시판 (온라인 제출)",
+  "status": "submitted",
+  "submitted_at": "2026-12-11T20:10",
+  "course": "회로이론",
+  "kind": "assignment",
+  "title": "과제5 (2차 회로의 과도응답: 교재 9.12, 9.18, 9.27, 9.33)",
+  "due": "2026-12-11T23:59",
+  "sources": [
+   "sources/lms/2026-12-07-circuit-hw5.md",
+   "sources/mail/2026-12-09-circuit-ta-format.md",
+   "sources/mail/2026-12-11-learnus-receipt-hw5.md"
+  ],
+  "notes": [
+   "늦은 제출 불가. 12/10 과외 20:00~22:00 있음.",
+   "제출 형식: 파일명 학번_이름.pdf, 손글씨 스캔 가능 (조교 메일 12/9 14:30)",
+   "제출 완료 2026-12-11 20:09 (LearnUs 제출 확인 메일)"
+  ],
+  "created_by_event": "E02",
+  "changes": [
+   {
+    "at": "2026-12-07T10:12",
+    "field": "created",
+    "old": null,
+    "new": "2026-12-11T23:59",
+    "source": "sources/lms/2026-12-07-circuit-hw5.md",
+    "event_id": "E02",
+    "reason": "회로이론 과제5 신규 공지: 교재 9장 연습문제 9.12, 9.18, 9.27, 9.33, 마감 12/11(금) 23:59, LearnUs 제출, 늦은 제출 불가"
+   },
+   {
+    "at": "2026-12-11T20:10",
+    "field": "status",
+    "old": "todo",
+    "new": "submitted",
+    "source": "sources/mail/2026-12-11-learnus-receipt-hw5.md",
+    "event_id": "E15",
+    "reason": "LearnUs 제출 확인 메일: 2026-12-11 20:09 제출 완료(파일 2025xxxxxx_형빈.pdf). 마감 23:59 이전 제출이라 미제출 리마인드 불필요."
+   }
+  ]
+ },
+ {
+  "id": "T-BIOMECH-REC",
+  "location": "공학원 2층 스터디룸",
+  "status": "todo",
+  "submitted_at": null,
+  "course": "생체역학",
+  "kind": "meeting",
+  "title": "3조 기말 발표 영상 녹화 (전원 참석)",
+  "due": "2026-12-17T10:00",
+  "end": "2026-12-17T11:30",
+  "sources": [
+   "sources/calendar/2026-12-10-biomech-rehearsal.md"
+  ],
+  "notes": [
+   "12/17 10:00~11:30이 생리학 기말고사(10:00~11:50, 과학관 108호)와 겹침. 팀장에게 시간 조정 요청 필요. 발표 영상 마감 12/18."
+  ],
+  "created_by_event": "E11",
+  "changes": [
+   {
+    "at": "2026-12-10T11:00",
+    "field": "created",
+    "old": null,
+    "new": "2026-12-17T10:00",
+    "source": "sources/calendar/2026-12-10-biomech-rehearsal.md",
+    "event_id": "E11",
+    "reason": "팀 공유 캘린더에 3조 팀장이 새 일정 추가(12/10 11:00). 장부에 없던 항목이라 신규 등록하고 생리학 기말과 겹침을 표시."
+   }
+  ]
+ }
+]

@@ -62,7 +62,14 @@ BEGIN:VEVENT
 UID:CAL-10@quiet-ta
 DTSTART;TZID=Asia/Seoul:20261211T200000
 DTEND;TZID=Asia/Seoul:20261211T235900
-SUMMARY:[마감] 회로이론 과제5 제출 (LearnUs 과제 게시판)
-LOCATION:LearnUs 과제 게시판 (온라인 제출)
+SUMMARY:회로이론 과제5 제출 마감 (LearnUs)
+LOCATION:LearnUs 과제 게시판 (온라인)
+END:VEVENT
+BEGIN:VEVENT
+UID:CAL-11@quiet-ta
+DTSTART;TZID=Asia/Seoul:20261214T235900
+DTEND;TZID=Asia/Seoul:20261214T235900
+SUMMARY:생체역학 텀프로젝트 개인 목표 제출일 (시험 전 여유)
+LOCATION:LearnUs
 END:VEVENT
 END:VCALENDAR

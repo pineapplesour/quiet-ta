@@ -64,6 +64,10 @@ def build(rep, reps, pz_runs, holdout=(), pzfull=()):
     corr = sum(e["correct"] for e in evals)
     tot = sum(e["total"] for e in evals)
     wrong_all = [(e["run"], w) for e in evals for w in e["wrong"]]
+    st_ok = sum(e["state"]["ok"] for e in evals if e.get("state"))
+    st_tot = sum(e["state"]["total"] for e in evals if e.get("state"))
+    meta = json.loads((Path(rep) / "meta.json").read_text(encoding="utf-8")) if (Path(rep) / "meta.json").exists() else {}
+    codever = meta.get("code_version", "?")
     exp = json.loads((ROOT / "data" / "expected.json").read_text(encoding="utf-8"))["expected"]
     # 이벤트별 반복 일치
     per = {}
@@ -101,7 +105,7 @@ def build(rep, reps, pz_runs, holdout=(), pzfull=()):
 <tr><th>소스</th><td>README.md · 예제 데이터 data/ · 실행 기록 docs/runs/</td></tr></table>
 <div class=k><div><b>{len(decs)}</b><span>일주일 동안 들어온 이벤트</span></div><div><b>{cnt['act']}</b><span>사용자에게 말을 건 이벤트</span></div><div><b>{cnt['silent'] + cnt['hold']}</b><span>침묵·보류한 이벤트</span></div><div><b>{corr}/{tot}</b><span>기대 판단 일치(반복 {len(reps)}회)</span></div></div>
 <div class="box blue"><p style="margin:0"><b>한 줄 요약.</b> LearnUs 공지·학과 메일·조교 메일·강의자료 업로드·팀 공유 캘린더 변경이 올 때마다, 에이전트가 원문과 지금까지의 장부·캘린더·판단 기록을 직접 읽고 사용자의 목표·선호·이력에 비추어 <b>행동 / 침묵 / 보류</b>를 고릅니다. 캘린더 수정·메일 발송은 승인 후에만 실행되고, 모든 판단의 입력·근거·도구 호출·결과가 남습니다.</p></div>
-<p class=mut>이 문서의 숫자는 모두 대표 실행 <code>{E(Path(rep).name)}</code>와 반복 실행 {len(reps)}회의 기록(log.jsonl, traces/*.jsonl)에서 계산했습니다. 모델: claude-haiku-5-5.</p></div>""")
+<p class=mut>이 문서의 숫자는 모두 대표 실행 <code>{E(Path(rep).name)}</code>와 반복 실행 {len(reps)}회의 기록(log.jsonl, traces/*.jsonl)에서 계산했습니다. 모델: claude-haiku-5-5. 기록을 만든 코드: 커밋 <code>{E(codever)}</code>(각 실행의 meta.json에 남음).</p></div>""")
 
     # 2 문제와 사용 전후
     page(f"""<h2>1. 해결하는 문제와 사용 전후</h2>
@@ -173,7 +177,7 @@ render.py → report.html · schedule.md · calendar.ics · decisions.json</pre>
     # 5 Deep Agents 단계: E06 실제 추적
     tr = [json.loads(l) for l in (Path(rep) / "traces" / "E06.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     steps = []
-    for r in tr:
+    for r in sorted(tr, key=lambda r: r.get("t", 0)):
         if r["kind"] == "tool_start":
             steps.append(f"<tr><td>{r['t']}s</td><td><code>{E(r['tool'])}</code></td><td>{E(str(r['input'])[:170])}</td></tr>")
     dec6 = next(d for d in decs if d["event_id"] == "E06")
@@ -212,7 +216,8 @@ render.py → report.html · schedule.md · calendar.ics · decisions.json</pre>
                      f"<table class=sm><tr><th>id</th><th>출제자가 적은 기대 이유</th><th>기대</th><th>실제</th></tr>{cells}</table>")
     page(f"""<h2>5. 판단 정확성 - 기대 판단과 비교</h2>
 <p>같은 일주일(기본 프로필)을 처음부터 끝까지 {len(reps)}번 재생해, 이벤트마다 에이전트의 판단을 실행 전에 정한 기대 판단과 비교했습니다(<code>scripts/eval_decisions.py</code>).</p>
-<div class=k><div><b>{corr}/{tot}</b><span>기대 판단 일치 ({corr / tot:.1%})</span></div><div><b>{sum(1 for e in evals if e['correct'] == e['total'])}/{len(evals)}</b><span>16건 전부 맞은 재생</span></div><div><b>{sum(len(e['record_mismatch']) for e in evals)}</b><span>판단 기록과 실제 행동 불일치</span></div></div>
+<div class=k><div><b>{corr}/{tot}</b><span>기대 판단 일치 ({corr / tot:.1%})</span></div><div><b>{st_ok}/{st_tot}</b><span>내용 채점: 재생 뒤 장부·캘린더·발송함·사실 점검 정답(재생당 10항목)</span></div><div><b>{sum(len(e['record_mismatch']) for e in evals)}</b><span>판단 기록과 실제 행동 불일치</span></div></div>
+<p class=mut style="margin-top:-2mm">내용 채점 실패: {E('; '.join(f"{e['run']} {', '.join(e['state']['failed'])}" for e in evals if e.get('state') and e['state']['failed']) or '없음')}. 항목은 data/expected.json 의 final_state_default.</p>
 <table class=sm><tr><th>id</th><th>이벤트</th><th>기대</th><th>재생별 실제 판단</th><th>일치</th></tr>{trs}</table>
 <p class=mut>틀린 경우: {'; '.join(f"{E(r)} {E(w[0])} 기대 {L.get(w[1], w[1])}→실제 {L.get(w[2], w[2])}" for r, w in wrong_all) or '없음'}. 반복 실행 {', '.join(E(Path(r).name) for r in reps)}. 고치기 전 실행을 포함한 모든 재생의 원본은 docs/eval_runs/ 에 있습니다.</p>
 {hold_html}""")
@@ -293,7 +298,7 @@ render.py → report.html · schedule.md · calendar.ics · decisions.json</pre>
     page(f"""<h2>9. 기존 자산과 새로 만든 범위, 알려진 한계, 재현</h2>
 <h3>기존 자산(가져다 쓴 것)</h3><ul><li>LangChain Deep Agents <code>create_deep_agent</code>: 계획·파일 도구(read_file, grep, write_file), FilesystemBackend, FilesystemPermission, interrupt_on(Human-in-the-loop), 체크포인터</li><li>langchain-anthropic ChatAnthropic, LangGraph InMemorySaver·Command(resume)</li></ul>
 <h3>이번에 새로 만든 것(대회 기간 개인 작업)</h3><ul><li>판단 절차 시스템 프롬프트, 사용자 도구 11개, 방해금지·중복 알림 차단·판단 누락/중복/불일치 표시, 장부-캘린더 자기 점검, 알림 날짜·시각 사실 점검 코드</li><li>이벤트 재생기(원문 도착 시점 통제, 승인 대본·대화형 승인, 방해금지 중 승인 요청 미룸), 추적 핸들러</li><li>예제 데이터: 프로필 4종, 초기 장부·캘린더, 원문 20개, 이벤트 16건, 기대 판단(+별도 모델이 만든 홀드아웃 14건)</li><li>보고서·변경점 일정표·ics 생성기, 판단 채점·개인화 비교·실행 기록 내보내기·데모 영상 스크립트</li></ul>
-<h3>알려진 한계</h3><ul><li>실제 LearnUs·Gmail·Google Calendar와 연동하지 않았습니다. 이벤트는 로컬 재생, 메일 발송은 outbox 기록, 캘린더는 로컬 JSON과 ics 내보내기입니다. 예제 공지·메일은 실제 형식을 본뜬 가상 데이터입니다.</li>
+<h3>알려진 한계</h3><ul><li>실제 LearnUs·Gmail·Google Calendar와 연동하지 않았습니다. 이벤트는 로컬 재생 또는 실시간 모드(<code>app.watch</code>: 폴더에 저장한 원문이 도착하는 순간 처리), 메일 발송은 outbox 기록, 캘린더는 로컬 JSON과 ics 내보내기입니다. 예제 공지·메일은 실제 형식을 본뜬 가상 데이터입니다.</li>
 <li>판단은 LLM이 하므로 같은 입력에도 결과가 드물게 달라집니다(5장). 코드는 기록-행동 불일치를 표시할 뿐 판단을 대신하지 않습니다.</li>
 <li>개발 중 고친 결함: 아침에 대기 알림을 전달하려 하면 그 대기 알림 자체와 "중복"으로 막히던 문제(E08), 거절된 뒤에도 "승인해 주세요"라고 알림을 보내던 문제(E11), 장부만 고치고 연결된 캘린더를 두던 문제(E06). 고치기 전 실행도 docs/eval_runs/에 남겼습니다.</li>
 <li>승인 대기 상태는 메모리 체크포인터에 있어 프로세스를 끄면 사라집니다. 재생기는 같은 프로세스 안에서 승인을 받습니다.</li>
@@ -306,7 +311,8 @@ cp .env.example .env   # ANTHROPIC_API_KEY
 .venv/bin/python -m app.replay --run-id demo            # 16건 재생 → var/demo/out/report.html
 .venv/bin/python scripts/eval_decisions.py var/demo     # 기대 판단 비교
 .venv/bin/python scripts/personalize.py                 # 개인화 3쌍
-.venv/bin/python -m app.replay --only E11 --interactive # 승인/거절을 직접</pre>""")
+.venv/bin/python -m app.replay --only E11 --interactive # 승인/거절을 직접(영상의 터미널 장면)
+.venv/bin/python -m app.watch --inbox inbox/            # 실시간 모드</pre>""")
     return f"<!doctype html><html lang=ko><meta charset=utf-8><title>조용한 조교 설명서</title><style>{CSS}</style>" + "".join(P)
 
 

@@ -225,18 +225,20 @@ def make_tools(state: State, event: dict, now: dt.datetime) -> list:
     @tool
     @_locked(state)
     def calendar_add(title: str, start: str, end: str, location: str, reason: str, evidence: str,
-                     item_id: Optional[str] = None) -> str:
-        """[외부 행동, 사용자 승인 필요] 사용자 캘린더에 일정을 추가한다. start/end: YYYY-MM-DDTHH:MM."""
+                     item_id: Optional[str] = None, personal: bool = False) -> str:
+        """[외부 행동, 사용자 승인 필요] 사용자 캘린더에 일정을 추가한다. start/end: YYYY-MM-DDTHH:MM.
+        personal=true: 공식 마감·시험이 아닌 개인 목표·준비 일정(장부 날짜와 달라도 됨)."""
         cal = state.calendar
         for c in cal:
             if c["title"] == title and c["start"] == start:
                 return f"이미 같은 일정이 있습니다: {c['id']}"
         cid = f"CAL-{len(cal) + 1:02d}"
         cal.append({"id": cid, "title": title, "start": start, "end": end, "location": location, "owner": "me",
-                    "item_id": item_id, "added_by_event": eid})
+                    "item_id": item_id, "personal": bool(personal), "added_by_event": eid})
         state.save_calendar(cal)
         state.log("external_action", event_id=eid, tool="calendar_add",
-                  args=dict(title=title, start=start, end=end, location=location, reason=reason, evidence=evidence, item_id=item_id),
+                  args=dict(title=title, start=start, end=end, location=location, reason=reason, evidence=evidence, item_id=item_id,
+                            personal=bool(personal)),
                   result=cid)
         return f"사용자가 승인해 실행함 - 캘린더에 추가: {cid}"
 
@@ -282,7 +284,10 @@ def make_tools(state: State, event: dict, now: dt.datetime) -> list:
             first = ctx["decision"]
             ctx["decision_first"] = first
             # 원래 판단 이유는 코드가 앞에 보존하고, 자기 점검 뒤 이유는 뒤에 붙인다
-            merged = first["reason"] if reason.strip() == first["reason"].strip() else first["reason"] + " / 자기 점검 뒤: " + reason
+            r0, r1 = first["reason"].strip(), reason.strip()
+            if r1.startswith(r0):  # 모델이 원래 이유를 다시 적어 오면 덧붙은 부분만 남긴다
+                r1 = r1[len(r0):].strip(" /.")
+            merged = r0 if not r1 or r1 == r0 else r0 + " / 자기 점검 뒤: " + r1
             ctx["decision"] = dict(decision=decision, reason=merged,
                                    evidence=list(dict.fromkeys(list(first["evidence"]) + list(evidence))),
                                    item_ids=list(dict.fromkeys(list(first["item_ids"]) + list(item_ids))))
