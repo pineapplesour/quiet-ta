@@ -119,7 +119,7 @@ def build(rep, reps, pz_runs, holdout=(), pzfull=()):
 <tr><td>정정·재정정</td><td>어느 공지가 최신인지 직접 대조</td><td>장부에 이전 값 → 새 값과 근거 원문을 남기고, 일정표에 취소선으로 표시(E13)</td></tr>
 <tr><td>목표와 부딪힘</td><td>마감이 시험 전날 밤으로 밀린 걸 나중에 깨달음</td><td>정정 공지 즉시 "공학수학 기말 전날 밤"이라고 짚고 원래 날짜 제출을 권함(E06)</td></tr>
 <tr><td>밤늦은 공지</td><td>밤 11시 40분 알림에 깸</td><td>방해금지 시간엔 아침 7시 대기열로, 캘린더 수정 제안도 아침에(E07→E08)</td></tr>
-<tr><td>다른 사람과 충돌</td><td>팀 일정과 시험이 겹친 걸 직접 찾고 답장</td><td>충돌을 알리고 답장 초안을 제안. 사용자가 거절하면 다시 묻지 않음(E11→E12)</td></tr>
+<tr><td>다른 사람과 충돌</td><td>팀 일정과 시험이 겹친 걸 직접 찾고 답장</td><td>충돌 근거를 담은 승인 요청으로 답장 초안을 제안. 사용자가 거절하면 다시 묻지 않음(E11→E12)</td></tr>
 <tr><td>바로 쓸 결과</td><td>-</td><td>변경점이 표시된 기말 주간 일정표, 승인된 변경만 담은 calendar.ics, 근거가 붙은 시험 준비 체크리스트</td></tr></table>
 <p class=mut>"사용 전" 열은 같은 이벤트를 사람이 직접 처리한다고 가정한 서술이며 사용자 실험 수치가 아닙니다.</p>""")
 
@@ -281,7 +281,7 @@ render.py → report.html · schedule.md · calendar.ics · decisions.json</pre>
 
     # 9 실행 기록·화면
     shots = sorted((ROOT / "docs" / "figures").glob("*.png"))
-    imgs = "".join(f"<img src='{s.as_uri()}' style='width:100%;max-height:118mm;object-fit:cover;object-position:top;margin:2mm 0'>" for s in shots[:1])
+    imgs = "".join(f"<img src='figures/{s.name}' style='width:100%;max-height:118mm;object-fit:cover;object-position:top;margin:2mm 0'>" for s in shots[:1])
     page(f"""<h2>8. 핵심 실행 기록과 화면</h2>
 <table><tr><th>기록(docs/runs/)</th><th>유형</th><th>내용</th></tr>
 <tr><td>01 E02</td><td>행동</td><td>새 과제 공지 → 장부 추가·알림·캘린더 추가를 사용자가 고쳐서 승인(edit)</td></tr>
@@ -300,7 +300,7 @@ render.py → report.html · schedule.md · calendar.ics · decisions.json</pre>
     # 10 기존 자산 / 한계 / 재현
     page(f"""<h2>9. 기존 자산과 새로 만든 범위, 알려진 한계, 재현</h2>
 <h3>기존 자산(가져다 쓴 것)</h3><ul><li>LangChain Deep Agents <code>create_deep_agent</code>: 계획·파일 도구(read_file, grep, write_file), FilesystemBackend, FilesystemPermission, interrupt_on(Human-in-the-loop), 체크포인터</li><li>langchain-anthropic ChatAnthropic, LangGraph InMemorySaver·Command(resume)</li></ul>
-<h3>이번에 새로 만든 것(대회 기간 개인 작업)</h3><ul><li>판단 절차 시스템 프롬프트, 사용자 도구 11개, 방해금지·중복 알림 차단·판단 누락/중복/불일치 표시, 장부-캘린더 자기 점검, 보내기 전 알림 날짜·시각 사실 점검, 깨진 도구 인자 복구 코드</li><li>이벤트 재생기(원문 도착 시점 통제, 승인 대본·대화형 승인, 방해금지 중 승인 요청 미룸), 추적 핸들러</li><li>예제 데이터: 프로필 4종, 초기 장부·캘린더, 원문 20개, 이벤트 16건, 기대 판단(+별도 모델이 만든 홀드아웃 14건)</li><li>보고서·변경점 일정표·ics 생성기, 판단 채점·개인화 비교·실행 기록 내보내기·데모 영상 스크립트</li></ul>
+<h3>새로 만든 것</h3><p class=sm2 style='margin:0 0 1mm'>코드·프롬프트·예제 데이터는 모두 이 대회를 위해 2026-12-05~06(공고 확인·개발 환경 점검 기간)에 새로 만들었습니다. 그 전부터 있던 개인 코드는 쓰지 않았습니다.</p><ul><li>판단 절차 시스템 프롬프트, 사용자 도구 11개, 방해금지·중복 알림 차단·판단 누락/중복/불일치 표시, 장부-캘린더 자기 점검, 보내기 전 알림 날짜·시각 사실 점검, 깨진 도구 인자 복구 코드</li><li>이벤트 재생기(원문 도착 시점 통제, 승인 대본·대화형 승인, 방해금지 중 승인 요청 미룸), 추적 핸들러</li><li>예제 데이터: 프로필 4종, 초기 장부·캘린더, 원문 20개, 이벤트 16건, 기대 판단(+별도 모델이 만든 홀드아웃 14건)</li><li>보고서·변경점 일정표·ics 생성기, 판단 채점·개인화 비교·실행 기록 내보내기·데모 영상 스크립트</li></ul>
 <h3>알려진 한계</h3><ul><li>실제 LearnUs·Gmail·Google Calendar와 연동하지 않았습니다. 이벤트는 로컬 재생 또는 실시간 모드(<code>app.watch</code>: 폴더에 저장한 원문이 도착하는 순간 처리), 메일 발송은 outbox 기록, 캘린더는 로컬 JSON과 ics 내보내기입니다. 예제 공지·메일은 실제 형식을 본뜬 가상 데이터입니다.</li>
 <li>판단은 LLM이 하므로 같은 입력에도 결과가 드물게 달라집니다(5장). 코드는 기록-행동 불일치를 표시할 뿐 판단을 대신하지 않습니다.</li>
 <li>개발 중 고친 결함: 아침에 대기 알림을 전달하려 하면 그 대기 알림 자체와 "중복"으로 막히던 문제(E08), 거절된 뒤에도 "승인해 주세요"라고 알림을 보내던 문제(E11), 장부만 고치고 연결된 캘린더를 두던 문제(E06). 마지막 라운드에서는 자기 점검이 승인된 개인 목표 일정을 불일치로 잡던 문제, 틀린 시각이 든 알림이 나간 뒤에야 잡히던 사실 점검(→ 보내기 전 차단), 정정 알림을 중복으로 막던 문제(E13), 모델이 도구 인자를 섞어 보내 승인된 캘린더 추가가 실패하던 문제를 고쳤습니다. 고치기 전 실행도 docs/eval_runs/에 남겼습니다.</li>
