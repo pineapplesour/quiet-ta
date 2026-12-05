@@ -68,7 +68,7 @@ def _locked(state: State):
 
 def make_tools(state: State, event: dict, now: dt.datetime) -> list:
     eid = event["event_id"]
-    ctx = {"decision": None, "notified": [], "queued": [], "items_changed": []}
+    ctx = {"decision": None, "notified": [], "queued": [], "items_changed": [], "values_changed": []}
 
     @tool
     def get_profile() -> str:
@@ -166,6 +166,8 @@ def make_tools(state: State, event: dict, now: dt.datetime) -> list:
                 state.save_tracker(t)
                 state.log("item_update", event_id=eid, item_id=item_id, changes=changed, note=note, reason=reason)
                 ctx["items_changed"].append(item_id)
+                if changed:
+                    ctx["values_changed"].append(item_id)
                 if not changed and not note:
                     return f"{item_id}: 바뀐 값 없음(이미 같은 값)."
                 return f"{item_id} 갱신: " + json.dumps(changed, ensure_ascii=False)
@@ -180,6 +182,7 @@ def make_tools(state: State, event: dict, now: dt.datetime) -> list:
         state.save_tracker(t)
         state.log("item_update", event_id=eid, item_id=item_id, created=it, reason=reason)
         ctx["items_changed"].append(item_id)
+        ctx["values_changed"].append(item_id)
         return f"새 항목 {item_id} 추가."
 
     @tool
@@ -201,9 +204,11 @@ def make_tools(state: State, event: dict, now: dt.datetime) -> list:
                 state.log("notification_blocked", event_id=eid, message=message, unverified=[b["token"] for b in bad])
                 return (f"보내지 않음: 알림 속 날짜·시각 {toks} 이(가) 원문·장부·캘린더 어디에도 없습니다. "
                         "원문·장부를 다시 확인해 고쳐 보내세요. 조교가 직접 권하는 시각이면 own_times_ok=true.")
-        # 중복 알림 차단(최근 72시간, 같은 항목 + 문장 유사도)
+        # 중복 알림 차단(최근 72시간, 같은 항목 + 문장 유사도).
+        # 이번 이벤트에서 장부 값이 실제로 바뀐 항목(정정 등)에 대한 알림은 문장이 비슷해도 새 사실이라 막지 않는다.
         releasing = set(release_queued or [])
-        for n in state.notifications():
+        changed_now = set(ctx["values_changed"]) & set(item_ids)
+        for n in ([] if changed_now else state.notifications()):
             if n.get("status") not in ("delivered", "queued") or n["id"] in releasing:
                 continue
             if now - parse(n["at"]) > dt.timedelta(hours=72):
