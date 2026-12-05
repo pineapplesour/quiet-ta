@@ -1,0 +1,22 @@
+{
+ "_note": "재생용 사용자 승인 대본. 목록에 없는 승인 요청은 default 로 처리한다. 대화형으로 직접 승인하려면 replay 에 --interactive.",
+ "default": "approve",
+ "rules": [
+  {
+   "event_id": "E02",
+   "tool": "calendar_add",
+   "type": "edit",
+   "edit_args": {
+    "start": "2026-12-11T20:00",
+    "end": "2026-12-11T23:59"
+   },
+   "message": "마감 직전 말고 금요일 저녁 8시부터 잡아 줘."
+  },
+  {
+   "event_id": "E11",
+   "tool": "send_email",
+   "type": "reject",
+   "message": "팀 단톡방에 내가 직접 말할게. 메일은 보내지 마."
+  }
+ ]
+}

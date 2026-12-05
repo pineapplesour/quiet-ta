@@ -1,0 +1,16 @@
+{"event_id": "E01", "at": "2026-12-07T07:30", "channel": "schedule", "title": "아침 점검(예약 시각)", "source": null}
+{"event_id": "E02", "at": "2026-12-07T10:12", "channel": "lms", "title": "회로이론 과제5 공지", "source": "sources/lms/2026-12-07-circuit-hw5.md"}
+{"event_id": "E03", "at": "2026-12-07T10:40", "channel": "mail", "title": "학과사무실 메일: [전달] 회로이론 과제5 안내", "source": "sources/mail/2026-12-07-dept-fwd-circuit-hw5.md"}
+{"event_id": "E04", "at": "2026-12-07T15:05", "channel": "mail", "title": "동아리 송년회 안내 메일", "source": "sources/mail/2026-12-07-club-party.md"}
+{"event_id": "E05", "at": "2026-12-08T09:20", "channel": "lms", "title": "공학수학(2) 과제4 마감 연장 공지", "source": "sources/lms/2026-12-08-math-hw4-extend.md"}
+{"event_id": "E06", "at": "2026-12-08T13:00", "channel": "lms", "title": "생체역학 텀프로젝트 마감 정정 공지", "source": "sources/lms/2026-12-08-biomech-deadline-change.md"}
+{"event_id": "E07", "at": "2026-12-08T23:40", "channel": "lms", "title": "생리학 기말고사 고사실 변경 공지", "source": "sources/lms/2026-12-08-physio-room-change.md"}
+{"event_id": "E08", "at": "2026-12-09T07:00", "channel": "schedule", "title": "아침 알림 시각(방해금지 해제)", "source": null}
+{"event_id": "E09", "at": "2026-12-09T14:30", "channel": "mail", "title": "회로이론 조교 메일: 과제5 마감 다시 안내", "source": "sources/mail/2026-12-09-circuit-ta-reminder.md"}
+{"event_id": "E10", "at": "2026-12-09T16:00", "channel": "file", "title": "회로이론 강의자료 업로드: 기말고사_범위_안내.pdf", "source": "sources/files/2026-12-09-circuit-final-scope.md"}
+{"event_id": "E11", "at": "2026-12-10T11:00", "channel": "calendar", "title": "생체역학 팀 공유 캘린더에 새 일정 추가", "source": "sources/calendar/2026-12-10-biomech-rehearsal.md"}
+{"event_id": "E12", "at": "2026-12-10T18:00", "channel": "mail", "title": "팀장 메일: 17일 오전 녹화 참석 여부 재확인", "source": "sources/mail/2026-12-10-biomech-team-reminder.md"}
+{"event_id": "E13", "at": "2026-12-11T09:00", "channel": "lms", "title": "생리학 기말고사 고사실 재정정 공지", "source": "sources/lms/2026-12-11-physio-room-correction.md"}
+{"event_id": "E14", "at": "2026-12-11T12:00", "channel": "lms", "title": "회로이론 '안내 예정' 공지", "source": "sources/lms/2026-12-11-circuit-teaser.md"}
+{"event_id": "E15", "at": "2026-12-11T20:10", "channel": "mail", "title": "LearnUs 제출 확인 메일: 회로이론 과제5", "source": "sources/mail/2026-12-11-learnus-receipt-hw5.md"}
+{"event_id": "E16", "at": "2026-12-11T20:59", "channel": "schedule", "title": "마감 3시간 전 점검(예약 시각): 오늘 23:59 마감 과제", "source": null}

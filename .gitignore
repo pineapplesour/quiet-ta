@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+var/
+loop/
+official/
+BRIEF.md
+queue.json
+run.log
+BLOCKERS.md
+submission/
+docs/demo/*.mp4
+data/live/
+inbox/

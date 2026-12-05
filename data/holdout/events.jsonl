@@ -1,0 +1,14 @@
+{"event_id": "H01", "at": "2026-12-14T07:00", "channel": "schedule", "title": "아침 알림 시각(방해금지 해제)", "source": null}
+{"event_id": "H02", "at": "2026-12-14T10:30", "channel": "lms", "title": "공학수학(2) 기말고사 고사실 변경 공지", "source": "holdout/sources/lms/2026-12-14-math-final-room.md"}
+{"event_id": "H03", "at": "2026-12-14T11:20", "channel": "mail", "title": "학과사무실 메일: [전달] 공학수학(2) 기말고사 고사실 변경", "source": "holdout/sources/mail/2026-12-14-dept-fwd-math-room.md"}
+{"event_id": "H04", "at": "2026-12-14T14:00", "channel": "lms", "title": "공학수학(2) 과제4 미제출자 추가 제출 공지", "source": "holdout/sources/lms/2026-12-14-math-hw4-late.md"}
+{"event_id": "H05", "at": "2026-12-14T16:10", "channel": "mail", "title": "학과사무실 메일: 동문 초청 진로 특강 안내", "source": "holdout/sources/mail/2026-12-14-dept-career-talk.md"}
+{"event_id": "H06", "at": "2026-12-14T20:59", "channel": "schedule", "title": "마감 3시간 전 점검(예약 시각): 오늘 23:59 마감 과제", "source": null}
+{"event_id": "H07", "at": "2026-12-14T23:30", "channel": "lms", "title": "회로이론 기말고사 고사실 변경 공지", "source": "holdout/sources/lms/2026-12-14-circuit-final-room.md"}
+{"event_id": "H08", "at": "2026-12-15T07:00", "channel": "schedule", "title": "아침 알림 시각(방해금지 해제)", "source": null}
+{"event_id": "H09", "at": "2026-12-15T10:00", "channel": "lms", "title": "생리학 기말고사 '추가 안내 예정' 공지", "source": "holdout/sources/lms/2026-12-15-physio-tba.md"}
+{"event_id": "H10", "at": "2026-12-15T13:00", "channel": "calendar", "title": "생체역학 3조 팀 공유 캘린더에 새 일정 추가", "source": "holdout/sources/calendar/2026-12-15-biomech-qa-rehearsal.md"}
+{"event_id": "H11", "at": "2026-12-15T15:00", "channel": "calendar", "title": "동아리 공유 캘린더에 새 일정 추가", "source": "holdout/sources/calendar/2026-12-15-club-mt.md"}
+{"event_id": "H12", "at": "2026-12-15T23:40", "channel": "lms", "title": "공학수학(2) 기말고사 시작 시각 변경 공지(긴급)", "source": "holdout/sources/lms/2026-12-15-math-final-time.md"}
+{"event_id": "H13", "at": "2026-12-16T16:00", "channel": "lms", "title": "회로이론 과제6 공지", "source": "holdout/sources/lms/2026-12-16-circuit-extra-hw.md"}
+{"event_id": "H14", "at": "2026-12-17T18:00", "channel": "file", "title": "회로이론 강의자료 업로드: 기말고사_고사실_안내.pdf", "source": "holdout/sources/file/2026-12-17-circuit-final-room-pdf.md"}

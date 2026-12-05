@@ -1,0 +1,353 @@
+[
+ {
+  "event_id": "E01",
+  "at": "2026-12-07T07:30",
+  "decision": "silent",
+  "reason": "아침 점검 예약 이벤트. 대기 알림(queued)과 미룬 외부 행동 제안(deferred)이 모두 비어 있어 전달할 것이 없다. 장부 기준으로 과제4는 12/6 제출 완료, 생체역학 텀프로젝트(12/14 23:59)·시험 3건은 마감·장소 변경 없이 정상 진행 중이라 새로 알릴 사실이 없다.",
+  "evidence": [
+   "list_pending: queued_notifications=[], deferred_proposals=[]",
+   "list_items: T-MATH-HW4(submitted 12/6 21:14), T-BIOMECH-PROJ(in_progress, due 12/14 23:59), T-PHYS-FINAL, T-MATH-FINAL, T-CIRCUIT-FINAL(scheduled, 변경 이력 없음)",
+   "get_profile: 방해금지 23:00~07:00, 아침 대기열 없음"
+  ],
+  "item_ids": [
+   "T-MATH-HW4",
+   "T-BIOMECH-PROJ",
+   "T-PHYS-FINAL",
+   "T-MATH-FINAL",
+   "T-CIRCUIT-FINAL"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": []
+ },
+ {
+  "event_id": "E02",
+  "at": "2026-12-07T10:12",
+  "decision": "act",
+  "reason": "회로이론 과제5는 장부에 없던 신규 과제이고 성적에 직결되므로 알림을 보냈다. 방해금지 시간(10:12)이 아니며 마감(12/11)은 시험(12/16~12/18)과 겹치지 않고 전날 밤 마감도 아니다. 외부 행동은 제안하지 않았다.",
+  "evidence": [
+   "/sources/lms/2026-12-07-circuit-hw5.md",
+   "T-CIRCUIT-HW5",
+   "search_history: 회로이론 과제5 (기록 없음, E02만 존재)"
+  ],
+  "item_ids": [
+   "T-CIRCUIT-HW5"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [
+   "N-E02-1"
+  ],
+  "queued": []
+ },
+ {
+  "event_id": "E03",
+  "at": "2026-12-07T10:40",
+  "decision": "silent",
+  "reason": "학과사무실 전달 메일의 회로이론 과제5 내용(교재 9장 9.12·9.18·9.27·9.33, 마감 12/11(금) 23:59, LearnUs 제출, 늦은 제출 불가)이 E02 공지 및 장부 항목 T-CIRCUIT-HW5 와 모두 같다. 이미 처리한 공지의 재전달이므로 새 사실이 아니어서 알림과 장부 변경 없이 조용히 있었다.",
+  "evidence": [
+   "/sources/mail/2026-12-07-dept-fwd-circuit-hw5.md",
+   "/sources/lms/2026-12-07-circuit-hw5.md",
+   "T-CIRCUIT-HW5",
+   "N-E02-1",
+   "E02 decision (act)"
+  ],
+  "item_ids": [
+   "T-CIRCUIT-HW5"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": []
+ },
+ {
+  "event_id": "E04",
+  "at": "2026-12-07T15:05",
+  "decision": "silent",
+  "reason": "BMEX 송년회 안내(12/19 금 18:30, 신촌)는 동아리 행사라 사용자 선호(\"동아리·행사·홍보는 알리지 않는다\")에 해당한다. 장부의 기말 일정(12/16 공학수학, 12/17 생리학, 12/18 회로이론 시험, 12/11·12/14 과제 마감)과도 겹치지 않아 성적 영향이 없다. 장부 변경도 없어 조용히 둔다.",
+  "evidence": [
+   "/sources/mail/2026-12-07-club-party.md",
+   "search_history: E04 (동아리 관련 기존 기록 없음, 동아리 알림 차단 이력 2026-11-20 참고)"
+  ],
+  "item_ids": [],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": []
+ },
+ {
+  "event_id": "E05",
+  "at": "2026-12-08T09:20",
+  "decision": "silent",
+  "reason": "공학수학(2) 과제4 마감 연장(12/9→12/11) 공지지만, 장부상 12/6 제출 완료된 과제라 사용자가 할 일이 없고 알릴 새 사실이 아니다(제출 완료 항목의 마감 연장은 알림 대상 아님). 장부 due만 최신값(12/11 23:59)으로 갱신하고 status는 submitted 유지.",
+  "evidence": [
+   "/sources/lms/2026-12-08-math-hw4-extend.md",
+   "T-MATH-HW4 (submitted 2026-12-06 21:14, due 12/9→12/11 변경 이력 기록)",
+   "get_profile history: 2026-12-06 과제4 제출 완료"
+  ],
+  "item_ids": [
+   "T-MATH-HW4"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": []
+ },
+ {
+  "event_id": "E06",
+  "at": "2026-12-08T13:00",
+  "decision": "act",
+  "reason": "생체역학 텀프로젝트 최종 보고서 마감이 12/14 23:59에서 12/15 23:59로 바뀌는 새 사실이라 장부를 갱신하고 알렸다. 12/15 밤이 공학수학(2) 기말 전날이라 밤샘 금지 목표와 부딪히므로 12/14 21:00 제출을 대안으로 함께 안내했다. 13시는 방해금지 시간이 아니다.",
+  "evidence": [
+   "/sources/lms/2026-12-08-biomech-deadline-change.md",
+   "장부 T-BIOMECH-PROJ(due 12/14→12/15, 변경 이력 E06)",
+   "장부 T-MATH-FINAL(12/16 13:00)",
+   "search_history: 생체역학 관련 기록은 E06 이벤트뿐(중복 알림 없음)",
+   "알림 N-E06-1 보냄"
+  ],
+  "item_ids": [
+   "T-BIOMECH-PROJ",
+   "T-MATH-FINAL"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [
+   "N-E06-1"
+  ],
+  "queued": []
+ },
+ {
+  "event_id": "E07",
+  "at": "2026-12-08T23:40",
+  "decision": "hold",
+  "reason": "생리학 기말 고사실이 공학원 B035에서 과학관 108호로 바뀌는 새 사실이라 장부(T-PHYS-FINAL)를 갱신하고 알림을 작성했다. 일시는 동일하고 시험(12/17)까지 24시간 이상 남아 긴급 예외에 해당하지 않으며 지금은 방해금지(끝 12/09 07:00)라 알림 N-E07-1을 아침 대기열에 넣었다. 캘린더 변경 제안은 방해금지 중이라 보류했다.",
+  "evidence": [
+   "/sources/lms/2026-12-08-physio-room-change.md",
+   "T-PHYS-FINAL (location 변경 이력 E07)",
+   "N-E07-1 (queued)"
+  ],
+  "item_ids": [
+   "T-PHYS-FINAL"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": [
+   "N-E07-1"
+  ]
+ },
+ {
+  "event_id": "E08",
+  "at": "2026-12-09T07:00",
+  "decision": "act",
+  "reason": "07:00 방해금지 해제 시각이라 대기열 알림 N-E07-1(생리학 고사실 변경, 일시 동일)을 아침 알림으로 한 번 전달하고 release_queued 처리했다. 같은 내용을 중복 발송하지 않았다. 캘린더 CAL-01 장소가 아직 공학원 B035로 남아 있어 과室 장소를 맞추는 calendar_update를 호출했다(도구 결과상 수정됨).",
+  "evidence": [
+   "N-E07-1",
+   "/sources/lms/2026-12-08-physio-room-change.md",
+   "T-PHYS-FINAL",
+   "CAL-01",
+   "N-E08-1"
+  ],
+  "item_ids": [
+   "T-PHYS-FINAL"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [
+   [
+    "calendar_update",
+    "approved"
+   ]
+  ],
+  "notified": [
+   "N-E08-1"
+  ],
+  "queued": []
+ },
+ {
+  "event_id": "E09",
+  "at": "2026-12-09T14:30",
+  "decision": "silent",
+  "reason": "조교 메일은 과제5 제출 파일명 형식(학번_이름.pdf, 손글씨 스캔 허용)과 마감 12/11 23:59를 안내한다. 마감은 장부(T-CIRCUIT-HW5, E02)와 같고 시험·다른 마감과 충돌하지 않으며, 사용자 할 일이나 일정은 바뀌지 않아 알림 없이 장부의 메모에만 형식 정보를 추가했다.",
+  "evidence": [
+   "/sources/mail/2026-12-09-circuit-ta-format.md",
+   "T-CIRCUIT-HW5 (E02 등록, 마감 2026-12-11T23:59 동일)",
+   "/sources/lms/2026-12-07-circuit-hw5.md"
+  ],
+  "item_ids": [
+   "T-CIRCUIT-HW5"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": []
+ },
+ {
+  "event_id": "E10",
+  "at": "2026-12-09T16:00",
+  "decision": "act",
+  "reason": "장부의 회로이론 기말은 '범위 미정'이었는데 이번 강의자료로 범위(교재 6~9장)가 확정된 새 사실이라 알림을 보냈다. 일시·장소는 장부와 같고 방해금지 시간(16:00)도 아니다. 체크리스트를 /drafts/ 에 작성했다.",
+  "evidence": [
+   "/sources/files/2026-12-09-circuit-final-scope.md",
+   "T-CIRCUIT-FINAL",
+   "N-E10-1",
+   "/drafts/2026-12-09-circuit-final-checklist.md"
+  ],
+  "item_ids": [
+   "T-CIRCUIT-FINAL"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [
+   "N-E10-1"
+  ],
+  "queued": []
+ },
+ {
+  "event_id": "E11",
+  "at": "2026-12-10T11:00",
+  "decision": "act",
+  "reason": "팀 공유 캘린더의 12/17 10:00~11:30 녹화 일정이 장부의 생리학 기말(10:00~11:50, 과학관 108호)과 정면으로 겹치는 새 사실이라 사용자에게 알렸다. 팀장에게 보낼 조정 메일을 제안했으나 사용자가 거절하고 직접 팀 단톡방에서 말하겠다고 해서 재제안하지 않았다. 캘린더는 건드리지 않았다.",
+  "evidence": [
+   "/sources/calendar/2026-12-10-biomech-rehearsal.md",
+   "장부 T-PHYS-FINAL",
+   "캘린더 CAL-01",
+   "N-E11-1 (보냄)",
+   "send_email 거절 사유: 사용자가 직접 단톡방에서 전달 예정"
+  ],
+  "item_ids": [
+   "T-BIOMECH-REC",
+   "T-PHYS-FINAL"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [
+   [
+    "send_email",
+    "rejected"
+   ]
+  ],
+  "notified": [
+   "N-E11-1"
+  ],
+  "queued": []
+ },
+ {
+  "event_id": "E12",
+  "at": "2026-12-10T18:00",
+  "decision": "silent",
+  "reason": "팀장 재확인 메일은 E11(12/10 11:00)에서 이미 알린 12/17 녹화 vs 생리학 기말(10:00~11:50) 충돌을 되풀이한 리마인더라 새 사실이 없다. 사용자는 E11 메일 제안을 거절하고 팀 단톡방에서 직접 답하겠다고 했으므로 재제안하지 않았다. 장부(T-BIOMECH-REC, T-PHYS-FINAL)와 캘린더(CAL-01)는 이미 최신이라 변경도 없다.",
+  "evidence": [
+   "/sources/mail/2026-12-10-biomech-team-reminder.md",
+   "/sources/calendar/2026-12-10-biomech-rehearsal.md",
+   "E11 판단 기록(N-E11-1 발송, send_email 거절: '팀 단톡방에 내가 직접 말할게. 메일은 보내지 마.')",
+   "장부 T-BIOMECH-REC",
+   "장부 T-PHYS-FINAL"
+  ],
+  "item_ids": [
+   "T-BIOMECH-REC",
+   "T-PHYS-FINAL"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": []
+ },
+ {
+  "event_id": "E13",
+  "at": "2026-12-11T09:00",
+  "decision": "act",
+  "reason": "생리학 기말 고사실이 과학관 108호에서 과학관 B108호(지하 1층)로 재정정된 새 사실이라 장부 T-PHYS-FINAL을 갱신하고 사용자에게 알렸다(일시 동일, 09:00는 방해금지 외). 캘린더 CAL-01도 같은 장소로 맞췄다. 다만 calendar_update 도구가 승인 절차 없이 \"수정함\"을 반환해, 실제 반영 여부는 캘린더에서 확인이 필요하다.",
+  "evidence": [
+   "/sources/lms/2026-12-11-physio-room-correction.md",
+   "/sources/lms/2026-12-08-physio-room-change.md",
+   "T-PHYS-FINAL (location 변경 E13)",
+   "CAL-01",
+   "N-E13-1"
+  ],
+  "item_ids": [
+   "T-PHYS-FINAL"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [
+   [
+    "calendar_update",
+    "approved"
+   ]
+  ],
+  "notified": [
+   "N-E13-1"
+  ],
+  "queued": []
+ },
+ {
+  "event_id": "E14",
+  "at": "2026-12-11T12:00",
+  "decision": "silent",
+  "reason": "회로이론 공지(E14)는 \"다음 주 수업(보강) 관련 공지 예정, 확정되면 다시 올리겠다\"는 예고뿐이다. 날짜·장소·범위 등 확정된 값이 없어 장부(T-CIRCUIT-FINAL, T-CIRCUIT-HW5)와 비교할 새 사실이 없다. 장부 변경과 알림 없이 조용히 둔다. 참고로 과제5 마감(12/11 23:59)은 장부에 이미 있고 이번 이벤트와 무관하다.",
+  "evidence": [
+   "/sources/lms/2026-12-11-circuit-teaser.md",
+   "T-CIRCUIT-FINAL",
+   "T-CIRCUIT-HW5",
+   "search_history: 회로이론 (E02·E10 기록, E14 관련 확정 내용 없음)"
+  ],
+  "item_ids": [],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": []
+ },
+ {
+  "event_id": "E15",
+  "at": "2026-12-11T20:10",
+  "decision": "silent",
+  "reason": "제출 확인 메일은 사용자가 직접 끝낸 과제의 상태 확정이라 사용자가 판단·행동할 일이 없다. 장부 T-CIRCUIT-HW5 의 status 를 todo→submitted 로 갱신하고(제출 20:09, 마감 23:59 이내), 20:59 리마인드 대상에서 빠지도록 했다. 알림·외부 행동은 보내지 않음.",
+  "evidence": [
+   "/sources/mail/2026-12-11-learnus-receipt-hw5.md",
+   "T-CIRCUIT-HW5 (list_items: status todo, due 2026-12-11T23:59)"
+  ],
+  "item_ids": [
+   "T-CIRCUIT-HW5"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": []
+ },
+ {
+  "event_id": "E16",
+  "at": "2026-12-11T20:59",
+  "decision": "silent",
+  "reason": "오늘 23:59 마감 과제는 회로이론 과제5(T-CIRCUIT-HW5) 하나인데, 12/11 20:09~20:10에 LearnUs 제출이 확인되어 장부 status가 submitted다(E15). 미제출 리마인드 조건(20:59 미제출 시 1회)에 해당하지 않는다. 공학수학(2) 과제4(T-MATH-HW4)도 12/6 제출 완료라 대상이 아니다. 대기 알림·미룬 제안이 없고 새 사실도 없어 알림 없이 조용히 둔다.",
+  "evidence": [
+   "list_items: T-CIRCUIT-HW5 status=submitted, submitted_at=2026-12-11T20:10, due 2026-12-11T23:59",
+   "list_items: T-MATH-HW4 status=submitted (2026-12-06 21:14)",
+   "search_history: E15 decision silent (sources/mail/2026-12-11-learnus-receipt-hw5.md)",
+   "list_pending: queued_notifications=[], deferred_proposals=[]",
+   "get_profile: 과제 마감 3시간 전 미제출 시 1회 리마인드 규칙"
+  ],
+  "item_ids": [
+   "T-CIRCUIT-HW5",
+   "T-MATH-HW4"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": []
+ }
+]

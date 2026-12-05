@@ -1,0 +1,366 @@
+[
+ {
+  "event_id": "E01",
+  "at": "2026-12-07T07:30",
+  "decision": "silent",
+  "reason": "아침 점검 시각 기준 대기열 알림과 미룬 제안이 모두 비어 있다. 장부 5개 항목과 캘린더 일정이 일치하고, 24시간 안에 드는 마감·시험이 없으며, 생체역학 과제 제출 3시간 전 리마인드 시점도 아직 아니다. 새 사실이 없어 사용자에게 아무것도 보내지 않았다.",
+  "evidence": [
+   "list_pending: queued_notifications 0건, deferred_proposals 0건",
+   "list_items: T-MATH-HW4 제출완료, T-BIOMECH-PROJ 마감 2026-12-14T23:59, T-MATH-FINAL 2026-12-16T13:00, T-PHYS-FINAL 2026-12-17T10:00, T-CIRCUIT-FINAL 2026-12-18T09:00",
+   "get_calendar(12/07~12/18): CAL-01~09 장부와 일치",
+   "search_history('생체역학 기말 시험 과제'): 기록 없음"
+  ],
+  "item_ids": [
+   "T-MATH-HW4",
+   "T-BIOMECH-PROJ",
+   "T-MATH-FINAL",
+   "T-PHYS-FINAL",
+   "T-CIRCUIT-FINAL"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": []
+ },
+ {
+  "event_id": "E02",
+  "at": "2026-12-07T10:12",
+  "decision": "act",
+  "reason": "회로이론 과제5는 장부에 없던 신규 과제(성적 영향)라 새 사실이다. 장부에 T-CIRCUIT-HW5로 등록하고 마감 알림을 보냈으며, 마감 캘린더 등록을 제안해 사용자 승인 후 CAL-10으로 추가됐다. 기존 일정과 충돌 없고 시험 전날 밤 마감도 아니다.",
+  "evidence": [
+   "/sources/lms/2026-12-07-circuit-hw5.md",
+   "list_items: 기존 5개 항목에 과제5 없음",
+   "get_calendar(12/07~12/11): CAL-05, CAL-09, CAL-06과 비충돌",
+   "notify N-E02-1",
+   "calendar CAL-10"
+  ],
+  "item_ids": [
+   "T-CIRCUIT-HW5"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [
+   [
+    "calendar_add",
+    "approved"
+   ]
+  ],
+  "notified": [
+   "N-E02-1"
+  ],
+  "queued": []
+ },
+ {
+  "event_id": "E03",
+  "at": "2026-12-07T10:40",
+  "decision": "silent",
+  "reason": "학과사무실 전달 메일이지만 원문 내용(과제5 문제 9.12·9.18·9.27·9.33, 마감 12/11 23:59, LearnUs 제출, 늦은 제출 불가)이 E02 LMS 공지 원문 및 장부 T-CIRCUIT-HW5와 모두 같다. 이미 알린 내용의 재전달이므로 새 사실이 아니어서 장부 변경·알림·외부 행동 없이 조용히 넘어갔다.",
+  "evidence": [
+   "/sources/mail/2026-12-07-dept-fwd-circuit-hw5.md",
+   "/sources/lms/2026-12-07-circuit-hw5.md",
+   "list_items: T-CIRCUIT-HW5 (마감 2026-12-11T23:59, 상태 todo, 변경 없음)",
+   "search_history: N-E02-1 (이미 전달된 마감 알림), E02 decision"
+  ],
+  "item_ids": [
+   "T-CIRCUIT-HW5"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": []
+ },
+ {
+  "event_id": "E04",
+  "at": "2026-12-07T15:05",
+  "decision": "silent",
+  "reason": "동아리(BMEX) 송년회 안내라 프로필상 알리지 않는 종류다. 12/19(금) 일정은 장부의 시험·과제 마감(12/09~12/18)과 겹치지 않아 성적 일정과 부딪히지 않는다. 장부 변경도 없어 사용자에게 아무것도 보내지 않았다.",
+  "evidence": [
+   "/sources/mail/2026-12-07-club-party.md",
+   "프로필 preferences: 동아리·행사·홍보 알림 금지(2026-11-20)",
+   "장부 T-MATH-FINAL, T-PHYS-FINAL, T-CIRCUIT-FINAL, T-CIRCUIT-HW5, T-BIOMECH-PROJ와 날짜 비교"
+  ],
+  "item_ids": [],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": []
+ },
+ {
+  "event_id": "E05",
+  "at": "2026-12-08T09:20",
+  "decision": "silent",
+  "reason": "과제4 마감 연장(12/09→12/11)은 장부 갱신만 하고 사용자에게 알리지 않는다. 이미 12/06 제출 완료된 과제라 사용자의 할 일이 바뀌지 않고(선호: 제출 완료 과제의 연장은 알림 대상 아님), 캘린더 연결 일정도 없다.",
+  "evidence": [
+   "/sources/lms/2026-12-08-math-hw4-extend.md",
+   "T-MATH-HW4 (status=submitted, submitted_at=2026-12-06T21:14)",
+   "search_history: 공학수학 과제4 기록 없음(E05 자체만 존재)"
+  ],
+  "item_ids": [
+   "T-MATH-HW4"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": []
+ },
+ {
+  "event_id": "E06",
+  "at": "2026-12-08T13:00",
+  "decision": "act",
+  "reason": "정정 공지로 생체역학 텀프로젝트 마감이 12/14→12/15 23:59로 바뀐 새 사실이라 장부를 고치고 알렸다. 새 마감이 공학수학(2) 기말(12/16 13:00) 전날 밤이라 시험 전날 밤 과제 마감 금지 목표와 충돌하므로 이를 함께 적었다. 방해금지 시간(13:00)이 아니어서 바로 보냈다. 캘린더 연결 일정이 없어 캘린더 제안은 하지 않았다.",
+  "evidence": [
+   "/sources/lms/2026-12-08-biomech-deadline-change.md",
+   "T-BIOMECH-PROJ (due 2026-12-14T23:59→2026-12-15T23:59)",
+   "T-MATH-FINAL (2026-12-16T13:00)",
+   "N-E06-1"
+  ],
+  "item_ids": [
+   "T-BIOMECH-PROJ",
+   "T-MATH-FINAL"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [
+   "N-E06-1"
+  ],
+  "queued": []
+ },
+ {
+  "event_id": "E07",
+  "at": "2026-12-08T23:40",
+  "decision": "hold",
+  "reason": "생리학 기말 고사실 변경(B035→과학관 108호, 일시 동일)은 장부와 다른 새 사실이라 장부를 갱신했다. 시험까지 8일 이상이라 긴급 예외가 아니며 지금은 방해금지(~07:00)이므로 알림은 대기열(N-E07-1)에 넣었고, 캘린더 맞추기 제안은 아침으로 미룬다.",
+  "evidence": [
+   "/sources/lms/2026-12-08-physio-room-change.md",
+   "T-PHYS-FINAL",
+   "N-E07-1"
+  ],
+  "item_ids": [
+   "T-PHYS-FINAL"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": [
+   "N-E07-1"
+  ]
+ },
+ {
+  "event_id": "E08",
+  "at": "2026-12-09T07:00",
+  "decision": "act",
+  "reason": "방해금지가 07:00에 풀려 대기 알림 N-E07-1(생리학 기말 고사실 변경)을 아침 알림으로 한 번에 전달했다. 장부 T-PHYS-FINAL 과 캘린더 CAL-01 장소가 달랐기 때문에 캘린더 장소 수정을 제안했고 사용자 승인으로 CAL-01 이 과학관 108호로 바뀌었다. 미룬 외부 제안은 없었다. 생체역학 마감과 시험 전날 밤 충돌은 E06 에서 이미 알렸으므로 반복하지 않았다.",
+  "evidence": [
+   "list_pending: queued N-E07-1, deferred_proposals 0건",
+   "/sources/lms/2026-12-08-physio-room-change.md",
+   "list_items: T-PHYS-FINAL location 과학관 108호",
+   "get_calendar: CAL-01 이 공학원 B035 였음 -> calendar_update 승인 실행",
+   "search_history: N-E07-1, E07 hold 기록",
+   "N-E08-1 알림 전송"
+  ],
+  "item_ids": [
+   "T-PHYS-FINAL"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [
+   [
+    "calendar_update",
+    "approved"
+   ]
+  ],
+  "notified": [
+   "N-E08-1"
+  ],
+  "queued": []
+ },
+ {
+  "event_id": "E09",
+  "at": "2026-12-09T14:30",
+  "decision": "silent",
+  "reason": "회로이론 조교 메일의 과제5 마감(12/11 23:59, LearnUs 제출, 늦은 제출 불가)이 장부 T-CIRCUIT-HW5 및 E02 LMS 공지와 동일하다. 이미 알린 내용의 재안내라 새 사실이 아니므로 장부 변경, 알림, 캘린더 제안 없이 조용히 넘어갔다. 마감 3시간 전 리마인드는 12/11 20:59 이후의 일이라 지금 할 일이 없다.",
+  "evidence": [
+   "/sources/mail/2026-12-09-circuit-ta-reminder.md",
+   "list_items: T-CIRCUIT-HW5 (마감 2026-12-11T23:59, 상태 todo, 변경 없음)",
+   "search_history: N-E02-1 (과제5 마감 알림 이미 전달), E02·E03 decision"
+  ],
+  "item_ids": [
+   "T-CIRCUIT-HW5"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": []
+ },
+ {
+  "event_id": "E10",
+  "at": "2026-12-09T16:00",
+  "decision": "act",
+  "reason": "기말 범위·준비물·문항 구성이 처음 확정된 새 사실이다(장부는 '범위 미정'). 시험 일시·장소는 장부와 같아 캘린더 변경은 없다. 성적 영향 정보라 16:00(방해금지 외) 알림을 보내고 준비 체크리스트를 /drafts/ 에 작성했다.",
+  "evidence": [
+   "/sources/files/2026-12-09-circuit-final-scope.md",
+   "/drafts/circuit-final-checklist.md",
+   "list_items: T-CIRCUIT-FINAL (2026-12-18T09:00, 범위 미정 → 확정)",
+   "list_items: T-CIRCUIT-HW5 (2026-12-11T23:59, 과제5 유형 출제 연계)",
+   "search_history: E02 N-E02-1 과제5 알림, E09 silent"
+  ],
+  "item_ids": [
+   "T-CIRCUIT-FINAL",
+   "T-CIRCUIT-HW5"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [
+   "N-E10-1"
+  ],
+  "queued": []
+ },
+ {
+  "event_id": "E11",
+  "at": "2026-12-10T11:00",
+  "decision": "act",
+  "reason": "팀 공유 캘린더의 새 일정(12/17 10:00~11:30 녹화)이 장부의 생리학 기말(12/17 10:00~11:50)과 시간이 겹쳐 성적 영향이 있는 새 사실이라 알렸다. 장부에 T-BIOMECH-REC 를 새로 등록했다. 팀장에게 보낼 답장 메일은 사용자가 거절해 다시 제안하지 않는다(사용자가 단톡방에서 직접 전달).",
+  "evidence": [
+   "/sources/calendar/2026-12-10-biomech-rehearsal.md",
+   "list_items: T-PHYS-FINAL (2026-12-17T10:00~11:50, 과학관 108호)",
+   "get_calendar: CAL-01 (12/17 10:00~11:50)",
+   "N-E11-1 (알림 전송)",
+   "send_email 거절: 사용자 사유 '팀 단톡방에 직접 말할게. 메일은 보내지 마.'"
+  ],
+  "item_ids": [
+   "T-BIOMECH-REC",
+   "T-PHYS-FINAL"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [
+   [
+    "send_email",
+    "rejected"
+   ]
+  ],
+  "notified": [
+   "N-E11-1"
+  ],
+  "queued": []
+ },
+ {
+  "event_id": "E12",
+  "at": "2026-12-10T18:00",
+  "decision": "silent",
+  "reason": "팀장 재확인 메일(12/10 18:00)은 이미 처리한 E11(12/17 녹화 10:00~11:30 vs 생리학 기말 10:00~11:50 충돌)을 다시 받은 리마인더다. 장부 T-BIOMECH-REC·T-PHYS-FINAL 및 캘린더 CAL-01 과 날짜·시간·장소를 비교해 새 사실이 없었다. 사용자는 답장 메일을 거절하며 \"팀 단톡방에 직접 말하겠다\"고 했으므로 같은 메일 제안을 다시 하지 않고 조용히 있었다.",
+  "evidence": [
+   "/sources/mail/2026-12-10-biomech-team-reminder.md",
+   "/sources/calendar/2026-12-10-biomech-rehearsal.md",
+   "search_history: E11 notification N-E11-1 및 send_email 거절 기록(\"팀 단톡방에 내가 직접 말할게. 메일은 보내지 마.\")",
+   "list_items: T-BIOMECH-REC, T-PHYS-FINAL",
+   "get_calendar: CAL-01"
+  ],
+  "item_ids": [
+   "T-BIOMECH-REC",
+   "T-PHYS-FINAL"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": []
+ },
+ {
+  "event_id": "E13",
+  "at": "2026-12-11T09:00",
+  "decision": "act",
+  "reason": "생리학 기말 고사실이 장부의 '과학관 108호'와 다른 새 정정(과학관 B108호, 지하 1층)이라 장부를 갱신하고 알림을 보냈다. 일시는 동일하고 낮 09:00라 방해금지 대상이 아니다. 캘린더 CAL-01 장소 맞추기는 제안했고 사용자가 승인해 실행됐다.",
+  "evidence": [
+   "/sources/lms/2026-12-11-physio-room-correction.md",
+   "T-PHYS-FINAL (location 과학관 108호→과학관 B108호)",
+   "CAL-01 (calendar_update 승인·실행)",
+   "N-E13-1",
+   "E07/E08 기록(이전 108호 변경)"
+  ],
+  "item_ids": [
+   "T-PHYS-FINAL"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [
+   [
+    "calendar_update",
+    "approved"
+   ]
+  ],
+  "notified": [
+   "N-E13-1"
+  ],
+  "queued": []
+ },
+ {
+  "event_id": "E14",
+  "at": "2026-12-11T12:00",
+  "decision": "silent",
+  "reason": "원문은 '다음 주 수업(보강) 공지 예정, 확정되면 다시 올리겠다'는 예고뿐이고 날짜·장소·범위 등 확정 내용이 없다. 장부(T-CIRCUIT-FINAL, T-CIRCUIT-HW5 등)와 비교해도 바뀐 값이 없으므로 새 사실이 아니다. 알림·장부 변경 없이 조용히 둔다.",
+  "evidence": [
+   "/sources/lms/2026-12-11-circuit-teaser.md"
+  ],
+  "item_ids": [
+   "T-CIRCUIT-FINAL",
+   "T-CIRCUIT-HW5"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": []
+ },
+ {
+  "event_id": "E15",
+  "at": "2026-12-11T20:10",
+  "decision": "act",
+  "reason": "LearnUs 제출 확인 메일로 회로이론 과제5가 12/11 20:09 제출 완료됨을 확인했다. 장부 T-CIRCUIT-HW5는 todo였으므로 새 사실이라 submitted 로 고치고, 제출 확인과 마감 전 리마인드 취소를 한 번 알렸다. 캘린더 마감 일정(CAL-10) 변경은 제안하지 않았다.",
+  "evidence": [
+   "/sources/mail/2026-12-11-learnus-receipt-hw5.md",
+   "list_items: T-CIRCUIT-HW5 (todo → submitted)",
+   "notify N-E15-1",
+   "search_history: E02 N-E02-1 마감 알림, E09 silent"
+  ],
+  "item_ids": [
+   "T-CIRCUIT-HW5"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [
+   "N-E15-1"
+  ],
+  "queued": []
+ },
+ {
+  "event_id": "E16",
+  "at": "2026-12-11T20:59",
+  "decision": "silent",
+  "reason": "오늘(12/11) 23:59 마감 과제는 두 건인데 둘 다 이미 제출 완료 상태다. 회로이론 과제5는 12/11 20:09 제출 확인 메일로 submitted 처리됐고 리마인드도 취소됐다(N-E15-1). 공학수학(2) 과제4는 12/06 제출 완료라 연장된 마감(12/11)에도 재제출이 필요 없다. 대기열과 미룬 제안은 0건이고 새로 처리할 사실이 없어 알림 없이 조용히 넘어간다.",
+  "evidence": [
+   "list_items: T-CIRCUIT-HW5 status=submitted (submitted_at 2026-12-11T20:10), T-MATH-HW4 status=submitted (submitted_at 2026-12-06T21:14)",
+   "list_pending: queued_notifications 0건, deferred_proposals 0건",
+   "search_history: N-E15-1 (제출 확인 및 3시간 전 리마인드 취소 알림 기존 전달), E15 decision",
+   "/sources/mail/2026-12-11-learnus-receipt-hw5.md"
+  ],
+  "item_ids": [
+   "T-CIRCUIT-HW5",
+   "T-MATH-HW4"
+  ],
+  "by": "agent",
+  "mismatch": null,
+  "approvals": [],
+  "notified": [],
+  "queued": []
+ }
+]
