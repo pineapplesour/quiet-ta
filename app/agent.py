@@ -261,8 +261,9 @@ def fact_check(state: State, src_text: str, notes: list[dict]) -> dict:
     """알림에 나온 날짜·시각이 원문·장부·캘린더·프로필 어딘가에 실제로 있는지 대조한다(지어낸 숫자 탐지)."""
     pool = src_text + json.dumps(state.tracker, ensure_ascii=False) + json.dumps(state.calendar, ensure_ascii=False)
     pool += json.dumps(state.profile, ensure_ascii=False)
-    for p in (state.ws / "sources").rglob("*.md"):
-        pool += p.read_text(encoding="utf-8")
+    for p in state.ws.rglob("*"):  # 도착한 원문 전부(sources/, holdout/, live/). 에이전트가 쓴 /drafts/ 는 근거가 아니다
+        if p.is_file() and p.suffix in (".md", ".txt", ".eml") and "drafts" not in p.relative_to(state.ws).parts:
+            pool += p.read_text(encoding="utf-8", errors="replace")
     allowed = _tokens(pool)
     checked, bad = 0, []
     for n in notes:
