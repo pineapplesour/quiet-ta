@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -53,7 +54,14 @@ def make_model():
     prefix = os.environ.get("AI_SYSTEM_PREFIX", "")
 
     class _Chat(ChatAnthropic):
-        """게이트웨이가 시스템 프롬프트 첫 블록을 고정 문구로 요구할 때만 첫 블록을 떼어 보낸다."""
+        """게이트웨이가 시스템 프롬프트 첫 블록을 고정 문구로 요구할 때만 첫 블록을 떼어 보낸다.
+        도구 인자 안에 다음 인자의 XML 태그가 새어 들어온 호출(아래 repair_tool_args)을 고친다."""
+
+        def _generate(self, *a, **k):
+            return _repair_result(super()._generate(*a, **k))
+
+        async def _agenerate(self, *a, **k):
+            return _repair_result(await super()._agenerate(*a, **k))
 
         def _get_request_payload(self, *a, **k):  # noqa: D401
             p = super()._get_request_payload(*a, **k)
@@ -83,6 +91,55 @@ def make_model():
         kw["default_headers"] = headers
     kw["api_key"] = os.environ.get("ANTHROPIC_API_KEY") or ("unused" if token else None)
     return _Chat(**{k: v for k, v in kw.items() if v is not None})
+
+
+_LEAK = re.compile(r'</(\w+)>\s*<parameter name="(\w+)">')
+_PARAM = re.compile(r'<parameter name="(\w+)">(.*?)(?:</parameter>|</\1>|$)', re.S)
+
+
+def repair_tool_args(args: dict) -> tuple[dict, list[str]]:
+    """모델이 가끔 `reason` 값 안에 `</reason>\\n<parameter name="evidence">...` 처럼 다음 인자를 섞어 보낸다.
+    그러면 필수 인자가 빠져 도구 검증이 실패한다. 새어 든 인자를 떼어 제자리에 넣고, 고친 인자 이름을 돌려준다."""
+    fixed: list[str] = []
+    out = dict(args)
+    for k, v in list(args.items()):
+        if not isinstance(v, str):
+            continue
+        m = _LEAK.search(v)
+        if not m:
+            continue
+        out[k] = v[: m.start()].rstrip()
+        tail = v[m.start() + len(f"</{m.group(1)}>"):]
+        for name, val in _PARAM.findall(tail):
+            val = val.strip()
+            if name in out and name != k:
+                continue
+            try:
+                out[name] = json.loads(val)
+            except (ValueError, TypeError):
+                out[name] = val
+            fixed.append(name)
+        fixed.append(k)
+    return out, fixed
+
+
+def _repair_result(res):
+    for g in res.generations:
+        msg = g.message
+        calls = getattr(msg, "tool_calls", None) or []
+        changed = False
+        for tc in calls:
+            new, fixed = repair_tool_args(tc.get("args") or {})
+            if fixed:
+                tc["args"] = new
+                changed = True
+                msg.response_metadata.setdefault("repaired_tool_args", []).append({"tool": tc["name"], "fields": sorted(set(fixed))})
+        if changed and isinstance(msg.content, list):
+            by_id = {tc["id"]: tc["args"] for tc in calls}
+            for b in msg.content:
+                if isinstance(b, dict) and b.get("type") == "tool_use" and b.get("id") in by_id:
+                    b["input"] = by_id[b["id"]]
+    return res
 
 
 def system_prefix() -> str:

@@ -86,6 +86,7 @@ Deep Agent (create_deep_agent, 이벤트마다 새 스레드)
           자기 점검: 판단 뒤 장부와 캘린더가 어긋나면 에이전트에게 되돌려 한 번 더 판단
           사실 점검: 알림을 보내기 전에 날짜·시각이 원문·장부·캘린더에 있는지 대조, 없으면 막고 되돌림
           판단 기록 누락·중복, 기록과 실제 행동(알림·제안)의 불일치 표시
+          도구 인자 복구: 인자 값 안에 다음 인자 태그가 섞인 호출을 나눠 고침(추적에 repaired_tool_args)
   ▼
 기록: log.jsonl · traces/*.jsonl · (선택) LangSmith → render.py 가 report.html·schedule.md·calendar.ics 생성
 ```

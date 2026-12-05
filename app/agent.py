@@ -56,7 +56,9 @@ class TraceHandler(BaseCallbackHandler):
                 text = msg.content if isinstance(msg.content, str) else " ".join(
                     b.get("text", "") for b in msg.content if isinstance(b, dict) and b.get("type") == "text")
                 self.w("llm", text=_short(text, 800), tool_calls=[{"name": c["name"], "args": c["args"]} for c in (msg.tool_calls or [])],
-                       usage={k: um.get(k) for k in ("input_tokens", "output_tokens")})
+                       usage={k: um.get(k) for k in ("input_tokens", "output_tokens")},
+                       **({"repaired_tool_args": msg.response_metadata["repaired_tool_args"]}
+                          if (getattr(msg, "response_metadata", None) or {}).get("repaired_tool_args") else {}))
 
     def on_tool_start(self, serialized, input_str, **kw):
         name = (serialized or {}).get("name") or kw.get("name")

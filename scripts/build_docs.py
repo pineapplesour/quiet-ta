@@ -263,11 +263,13 @@ render.py → report.html · schedule.md · calendar.ics · decisions.json</pre>
                 fc_b += len(fc.get("unverified", []))
                 fl += [f"{Path(r).name} {d['event_id']} {u['token'][1:]}" for u in fc.get("unverified", [])]
     fc_list = ", ".join(fl)
+    rp_n = sum(len(json.loads(l).get("repaired_tool_args") or []) for r in reps for t in sorted((Path(r) / "traces").glob("*.jsonl"))
+               for l in t.read_text(encoding="utf-8").splitlines() if '"repaired_tool_args"' in l)
     page(f"""<h2>7. 통제와 추적</h2>
 <h3>승인이 필요한 외부 행동 (대표 실행의 모든 승인 요청)</h3>
 <table><tr><th>이벤트</th><th>도구</th><th>내용</th><th>결과</th></tr>{ap_rows}</table>
 <p>외부 행동 {len(appr)}건 요청 중 실제 실행 {len(ext)}건. 거절된 메일은 outbox에 없고, 거절 사유는 기록에 남아 다음 이벤트(E12)에서 <code>search_history</code>로 조회됩니다. 방해금지 시간에 올라온 제안은 재생기가 사용자에게 보여 주지 않고 "[미룸 - 거절 아님]" 메시지로 돌려보내며(deferred), 아침 이벤트에서 <code>list_pending</code>으로 다시 꺼냅니다. 사용자가 값을 고쳐 승인(edit)하면 고친 값으로 실행됩니다(E02: 마감 일정 시작을 20:00으로). 코드가 막은 알림 {len(blocked)}건(중복 {sum(1 for b in blocked if b.get('duplicate_of'))}, 보내기 전 사실 점검에서 근거 없는 날짜·시각 {sum(1 for b in blocked if b.get('unverified'))}).</p>
-<p><b>코드 점검 3가지.</b> ① 자기 점검: 판단이 끝나면 장부와 캘린더를 대조해 어긋나면 에이전트에게 되돌림(반복 {len(reps)}회 중 {sc_n}건 발생). ② 사실 점검: 알림을 보내기 전에 코드가 날짜·시각을 원문·장부·캘린더와 대조해 근거 없는 값이 있으면 보내지 않고 되돌림(조교가 직접 권하는 시각은 <code>own_times_ok</code>로 명시). 판단 기록 때 다시 대조, 반복 실행 전체에서 {fc_c}개 확인, 근거 없는 값 {fc_b}개({E(fc_list) or '없음'}). ③ 판단 기록 누락·중복·불일치 표시.</p>
+<p><b>코드 점검 4가지.</b> ① 자기 점검: 판단이 끝나면 장부와 캘린더를 대조해 어긋나면 에이전트에게 되돌림(반복 {len(reps)}회 중 {sc_n}건 발생). ② 사실 점검: 알림을 보내기 전에 코드가 날짜·시각을 원문·장부·캘린더와 대조해 근거 없는 값이 있으면 보내지 않고 되돌림(조교가 직접 권하는 시각은 <code>own_times_ok</code>로 명시). 판단 기록 때 다시 대조, 반복 실행 전체에서 {fc_c}개 확인, 근거 없는 값 {fc_b}개({E(fc_list) or '없음'}). ③ 판단 기록 누락·중복·불일치 표시. ④ 도구 인자 복구: 모델이 한 인자 값 안에 다음 인자의 태그를 섞어 보내 필수 인자가 빠지는 호출을 코드가 나눠 고침(반복 실행 전체 {rp_n}건, 추적의 <code>repaired_tool_args</code>).</p>
 <h3>추적 기록의 모양(traces/E**.jsonl 한 줄 = 한 사건)</h3>
 <pre>{{"kind":"input", "event":{{...}}, "source_text":"원문 전체"}}
 {{"kind":"llm", "text":"...", "tool_calls":[{{"name":"read_file","args":{{...}}}}], "usage":{{"input_tokens":..,"output_tokens":..}}}}
