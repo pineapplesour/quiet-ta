@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 import shutil
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -40,10 +41,15 @@ def text_hash(t: str) -> str:
     return hashlib.sha256(norm.encode()).hexdigest()[:16]
 
 
+_LOCKS: dict[str, threading.RLock] = {}
+
+
 class State:
     def __init__(self, run_dir: Path):
         self.dir = Path(run_dir)
         self.ws = self.dir / "ws"
+        # 모델이 도구를 한 번에 여러 개 부르면 스레드에서 동시에 돈다. 상태 파일 읽기-고치기-쓰기를 한 줄로 세운다.
+        self.lock = _LOCKS.setdefault(str(self.dir.resolve()), threading.RLock())
 
     # ---------- 생성 ----------
     @classmethod
@@ -92,7 +98,7 @@ class State:
         return json.loads((self.dir / name).read_text(encoding="utf-8"))
 
     def _w(self, name: str, obj: Any) -> None:
-        tmp = self.dir / (name + ".tmp")
+        tmp = self.dir / f"{name}.{threading.get_ident()}.tmp"
         tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
         tmp.replace(self.dir / name)
 
@@ -117,7 +123,7 @@ class State:
     # ---------- 기록 ----------
     def log(self, kind: str, **rec: Any) -> dict:
         rec = {"kind": kind, "logged_at": now_iso(), **rec}
-        with (self.dir / "log.jsonl").open("a", encoding="utf-8") as f:
+        with self.lock, (self.dir / "log.jsonl").open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         return rec
 

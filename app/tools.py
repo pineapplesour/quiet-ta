@@ -54,6 +54,18 @@ def quiet_end(profile: dict, now: dt.datetime) -> dt.datetime:
     return dt.datetime.combine(d, e)
 
 
+def _locked(state: State):
+    import functools
+
+    def deco(fn):
+        @functools.wraps(fn)
+        def inner(*a, **k):
+            with state.lock:
+                return fn(*a, **k)
+        return inner
+    return deco
+
+
 def make_tools(state: State, event: dict, now: dt.datetime) -> list:
     eid = event["event_id"]
     ctx = {"decision": None, "notified": [], "queued": [], "items_changed": []}
@@ -111,6 +123,7 @@ def make_tools(state: State, event: dict, now: dt.datetime) -> list:
         return json.dumps({"queued_notifications": queued, "deferred_proposals": deferred}, ensure_ascii=False, indent=1)
 
     @tool
+    @_locked(state)
     def upsert_item(
         item_id: str,
         reason: str,
@@ -170,6 +183,7 @@ def make_tools(state: State, event: dict, now: dt.datetime) -> list:
         return f"새 항목 {item_id} 추가."
 
     @tool
+    @_locked(state)
     def notify_user(message: str, evidence: str, item_ids: list[str], urgent: bool = False,
                     release_queued: Optional[list[str]] = None) -> str:
         """사용자 휴대폰으로 알림을 보낸다. message 는 결론 한 줄(+필요하면 다음 할 일 한 줄), evidence 는 근거 원문 경로.
@@ -209,6 +223,7 @@ def make_tools(state: State, event: dict, now: dt.datetime) -> list:
         return f"{nid}: {'보냄' if status == 'delivered' else why}"
 
     @tool
+    @_locked(state)
     def calendar_add(title: str, start: str, end: str, location: str, reason: str, evidence: str,
                      item_id: Optional[str] = None) -> str:
         """[외부 행동, 사용자 승인 필요] 사용자 캘린더에 일정을 추가한다. start/end: YYYY-MM-DDTHH:MM."""
@@ -226,6 +241,7 @@ def make_tools(state: State, event: dict, now: dt.datetime) -> list:
         return f"사용자가 승인해 실행함 - 캘린더에 추가: {cid}"
 
     @tool
+    @_locked(state)
     def calendar_update(calendar_id: str, reason: str, evidence: str, title: Optional[str] = None,
                         start: Optional[str] = None, end: Optional[str] = None, location: Optional[str] = None) -> str:
         """[외부 행동, 사용자 승인 필요] 사용자 캘린더의 기존 일정(calendar_id)을 고친다. 준 필드만 바뀐다."""
@@ -246,6 +262,7 @@ def make_tools(state: State, event: dict, now: dt.datetime) -> list:
         return f"{calendar_id} 일정이 없습니다."
 
     @tool
+    @_locked(state)
     def send_email(to: str, subject: str, body: str, reason: str, evidence: str) -> str:
         """[외부 행동, 사용자 승인 필요] 사용자 이름으로 메일을 보낸다(이 데모에서는 outbox 에 기록)."""
         state.log("external_action", event_id=eid, tool="send_email",
@@ -253,6 +270,7 @@ def make_tools(state: State, event: dict, now: dt.datetime) -> list:
         return "사용자가 승인해 실행함 - 메일 보냄(outbox)"
 
     @tool
+    @_locked(state)
     def record_decision(decision: Literal["act", "silent", "hold"], reason: str, evidence: list[str],
                         item_ids: list[str]) -> str:
         """이번 이벤트에 대한 최종 판단을 기록한다. 반드시 마지막에 한 번 부른다.

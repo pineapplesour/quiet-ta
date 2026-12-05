@@ -57,6 +57,10 @@ function evScene(s){const e=s.ev;const t=dedup(e.tools);
   ${phone(e,e.at)}</div>`}
 function cmpScene(s){const col=(e,who)=>`<div class=card><h3>${who}</h3><span class="badge ${e.decision}">${L[e.decision]}</span><div style="margin:10px 0 14px;font-size:15px;line-height:1.55">${esc(e.reason)}</div>${e.notes.map(n=>`<div class="noti on" style="background:#f2f4f6">${esc(n.msg)}</div>`).join('')}${e.approvals.map(a=>`<div class="noti on" style="background:#e8f3ff">승인 요청: ${esc(KR[a.tool]||a.tool)} → ${a.result=='approved'?'승인':'거절'}</div>`).join('')}</div>`;
   return `<div class=top><span class=brand>조용한 조교</span><span class=meta>${esc(s.a.eid)} ${esc(s.a.title)} · 같은 메일, 다른 사용자</span></div><h1>${esc(s.title)}</h1><div class=cmp>${col(s.a,'일반 회원 · "동아리·행사 알림은 받지 않는다"')}${col(s.b,'동아리 총무 · "동아리 행사·회의 알림을 받는다"')}</div>`}
+function term(s){const lines=s.term.split('\n');const i=lines.findIndex(l=>l.startsWith('승인(y)'));
+ if(i>=0){const p=lines[i];const k=p.indexOf('>')+1;lines.splice(i,1,p.slice(0,k)+' <b style="color:#ffd166">n:팀 단톡방에 내가 직접 말할게. 메일은 보내지 마.</b>','<span>'+esc(p.slice(k).trim())+'</span>')}
+ const body=lines.map((l,j)=>`<div class=step style="display:block;padding:0;font:13px/1.5 ui-monospace,Menlo,monospace;color:#e5e8eb;white-space:pre-wrap">${l.includes('<b ')||l.startsWith('<span>')?l.replace(/^<span>(.*)<\/span>$/,'$1'):esc(l)||'&nbsp;'}</div>`).join('');
+ return `<div class=top><span class=brand>조용한 조교</span><span class=meta>python -m app.replay --only E11 --interactive (실제 출력)</span></div><h1>${esc(s.title)}</h1><div style="position:absolute;left:40px;right:40px;top:120px;bottom:96px;background:#191f28;border-radius:20px;padding:18px 24px;overflow:hidden">${body}</div>`}
 function intro(s){return `<div class=top><span class=brand>조용한 조교 · Quiet TA</span><span class=meta>LangChain Deep Agents 퍼스널 에이전트 · 팀 hbinpark</span></div><h1 style="top:150px;font-size:46px">${esc(s.title)}</h1>
  <div style="position:absolute;left:40px;top:300px;right:40px;font-size:22px;line-height:1.7;color:#4e5968">사용자: 연세대 의공학부 2학년 형빈 (기말 주간 12/14~18)<br>목표: 마감·시험 변경을 놓치지 않기, 시험 전날 밤엔 과제 마감 두지 않기<br>선호: 성적 관련만 알림, 23시~7시 방해금지, 같은 내용은 한 번만</div>`}
 function outro(s){const c=s.cnt;const tl=s.timeline.map(([e,d])=>`<div class="${d}">${e}<br>${L[d]}</div>`).join('');
@@ -65,7 +69,7 @@ function outro(s){const c=s.cnt;const tl=s.timeline.map(([e,d])=>`<div class="${
  <div class=tl>${tl}</div><div class=card style="margin-top:6px;padding:14px 20px"><table>${(s.rows||[]).map(r=>`<tr><td style="width:44%"><b>${esc(r[0])}</b></td><td>${r[1]?`<del>${esc(r[1])}</del> → `:''}<b style="color:#2272eb">${esc(r[2])}</b></td><td style="color:#8b95a1">${esc(r[3])}</td></tr>`).join('')}</table></div><div style="color:#6b7684;font-size:15px;margin-top:4px">결과물: 변경점 표시 일정표 · 승인된 변경만 담은 calendar.ics · 체크리스트 초안 · 이벤트별 추적 기록(traces/*.jsonl)</div></div>`}
 let i=0,timers=[];
 function show(k){timers.forEach(clearTimeout);timers=[];i=k;const s=S[k];const st=document.getElementById('stage');
- st.innerHTML=(s.kind=='event'?evScene(s):s.kind=='compare'?cmpScene(s):s.kind=='intro'?intro(s):outro(s))+`<div class=sub>${esc(s.narr)}</div>`;
+ st.innerHTML=(s.kind=='event'?evScene(s):s.kind=='compare'?cmpScene(s):s.kind=='terminal'?term(s):s.kind=='intro'?intro(s):outro(s))+`<div class=sub>${esc(s.narr)}</div>`;
  const steps=[...st.querySelectorAll('.step')];const span=Math.max(1.5,s.dur*0.55);
  steps.forEach((el,j)=>timers.push(setTimeout(()=>el.classList.add('on'),400+j*span*1000/steps.length)));
  const after=400+span*1000+200;
@@ -82,7 +86,7 @@ function sched(s,st){const steps=[...st.querySelectorAll('.step')];const span=Ma
 let plan=[];
 window.__renderAt=T=>{let k=0,t0=0;while(k<S.length-1&&T>=t0+S[k].dur){t0+=S[k].dur;k++}
  const st=document.getElementById('stage');
- if(k!==cur){cur=k;const s=S[k];st.innerHTML=(s.kind=='event'?evScene(s):s.kind=='compare'?cmpScene(s):s.kind=='intro'?intro(s):outro(s))+`<div class=sub>${esc(s.narr)}</div>`;
+ if(k!==cur){cur=k;const s=S[k];st.innerHTML=(s.kind=='event'?evScene(s):s.kind=='compare'?cmpScene(s):s.kind=='terminal'?term(s):s.kind=='intro'?intro(s):outro(s))+`<div class=sub>${esc(s.narr)}</div>`;
   st.classList.add('frames');plan=sched(s,st)}
  const lt=T-t0;for(const [el,a] of plan){const o=Math.max(0,Math.min(1,(lt-a)/0.35));el.style.opacity=o;el.style.transform=`translateY(${(1-o)*6}px)`}
  const fade=Math.min(1,lt/0.3);st.style.opacity=fade;return S.reduce((x,y)=>x+y.dur,0)};

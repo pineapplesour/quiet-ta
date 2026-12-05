@@ -199,7 +199,8 @@ def run_event(state: State, event: dict, approver: Approver = approve_all, *, ve
     result = drive({"messages": [{"role": "user", "content": msg}]})
 
     # 자기 점검: 장부와 캘린더가 어긋나면 한 번 더 판단하게 한다(코드가 고치지 않음, 제안은 여전히 승인 필요)
-    gaps = calendar_gaps(state, now)
+    touched = set(ctx["items_changed"]) | set((ctx["decision"] or {}).get("item_ids") or [])
+    gaps = [g for g in calendar_gaps(state, now) if g["item_id"] in touched]  # 이번 이벤트가 건드린 항목만
     selfcheck = None
     if gaps:
         selfcheck = gaps
