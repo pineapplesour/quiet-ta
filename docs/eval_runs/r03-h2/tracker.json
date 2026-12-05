@@ -71,7 +71,7 @@
     "new": "제1공학관 A201",
     "source": "holdout/sources/lms/2026-12-14-math-final-room.md",
     "event_id": "H02",
-    "reason": "담당교수 LearnUs 공지(12/14 10:30): 고사실 변경 제1공학관 A101 → A201, 일시는 변경 없음"
+    "reason": "LearnUs 정정 공지: 고사실이 제1공학관 A101 → A201로 변경(일시 변경 없음)"
    },
    {
     "at": "2026-12-15T23:40",
@@ -80,7 +80,7 @@
     "new": "2026-12-16T14:00",
     "source": "holdout/sources/lms/2026-12-15-math-final-time.md",
     "event_id": "H12",
-    "reason": "담당교수 LearnUs 긴급 공지(12/15 23:40): 기말 시작 12/16 13:00→14:00, 종료 14:50→15:50 (같은 고사실 타과목 시험과 시간 겹침으로 변경, 장소 A201 변경 없음)"
+    "reason": "LearnUs 공지(긴급): 고사실이 겹쳐 기말고사 시작 시각 13:00→14:00, 종료 14:50→15:50 변경"
    },
    {
     "at": "2026-12-15T23:40",
@@ -89,7 +89,7 @@
     "new": "2026-12-16T15:50",
     "source": "holdout/sources/lms/2026-12-15-math-final-time.md",
     "event_id": "H12",
-    "reason": "담당교수 LearnUs 긴급 공지(12/15 23:40): 기말 시작 12/16 13:00→14:00, 종료 14:50→15:50 (같은 고사실 타과목 시험과 시간 겹침으로 변경, 장소 A201 변경 없음)"
+    "reason": "LearnUs 공지(긴급): 고사실이 겹쳐 기말고사 시작 시각 13:00→14:00, 종료 14:50→15:50 변경"
    }
   ]
  },
@@ -118,38 +118,7 @@
     "new": "제2공학관 B041",
     "source": "holdout/sources/lms/2026-12-14-circuit-final-room.md",
     "event_id": "H07",
-    "reason": "LearnUs 조교 공지(12/14 23:30): 고사실 제2공학관 B039 → B041, 일시(12/18 09:00~10:50) 변경 없음"
-   }
-  ]
- },
- {
-  "id": "T-BIOMECH-QA",
-  "location": "공학원 2층 스터디룸",
-  "status": "todo",
-  "submitted_at": null,
-  "course": "생체역학",
-  "kind": "meeting",
-  "title": "발표 질의응답 리허설 (생체역학 3조, 전원 참석)",
-  "due": "2026-12-16T13:30",
-  "end": "2026-12-16T15:00",
-  "sources": [
-   "holdout/sources/calendar/2026-12-15-biomech-qa-rehearsal.md",
-   "holdout/sources/lms/2026-12-15-math-final-time.md"
-  ],
-  "notes": [
-   "12/16 공학수학(2) 기말(13:00~14:50, 제1공학관 A201)과 13:30~14:50 겹침. 팀장에게 시간 조정 요청 필요. 오늘 안에 불참 여부 알려 달라는 공지.",
-   "12/16 공학수학(2) 기말이 14:00~15:50으로 변경됨(12/15 23:40 공지). 기존 제안 시간 15:30~17:00은 시험 종료(15:50)와 겹치므로 정정 필요(16:00 이후 등). 팀장 회신 대기 중, 캘린더 반영은 미실행."
-  ],
-  "created_by_event": "H10",
-  "changes": [
-   {
-    "at": "2026-12-15T13:00",
-    "field": "created",
-    "old": null,
-    "new": "2026-12-16T13:30",
-    "source": "holdout/sources/calendar/2026-12-15-biomech-qa-rehearsal.md",
-    "event_id": "H10",
-    "reason": "생체역학 3조 팀장 공유 캘린더 추가(발표 질의응답 리허설, 12/16 13:30~15:00). 장부 T-MATH-FINAL(12/16 13:00~14:50)과 시간 겹침 확인."
+    "reason": "LearnUs 공지: 강의실 공사로 고사실 제2공학관 B039 → B041 변경(일시 12/18 09:00~10:50 변경 없음)"
    }
   ]
  },
@@ -160,13 +129,13 @@
   "submitted_at": null,
   "course": "회로이론",
   "kind": "assignment",
-  "title": "과제6 (2차 회로 과도응답 4문항, 성적 5%)",
+  "title": "과제6 (2차 회로 과도응답 4문제, 성적 5%)",
   "due": "2026-12-17T23:59",
   "sources": [
    "holdout/sources/lms/2026-12-16-circuit-extra-hw.md"
   ],
   "notes": [
-   "마감이 회로이론 기말(12/18 09:00) 전날 밤. 프로필 목표(시험 전날 밤 과제 마감 금지)와 충돌 → 개인 목표 마감 12/17 18:00 제안. 첨부 PDF 미확인."
+   "LearnUs 게시판 제출, 늦은 제출 불가. 12/18 09:00 회로이론 기말 전날 밤 마감."
   ],
   "created_by_event": "H13",
   "changes": [
@@ -177,7 +146,7 @@
     "new": "2026-12-17T23:59",
     "source": "holdout/sources/lms/2026-12-16-circuit-extra-hw.md",
     "event_id": "H13",
-    "reason": "회로이론 과제6 공지 신규 등록: 2차 회로 과도응답 문제 4개, 마감 12/17(목) 23:59 LearnUs 과제 게시판, 성적 5% 반영, 늦은 제출 불가"
+    "reason": "새 과제 공지(LearnUs) 등록"
    }
   ]
  }

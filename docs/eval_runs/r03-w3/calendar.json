@@ -122,16 +122,18 @@
   "location": "LearnUs 과제 게시판",
   "owner": "me",
   "item_id": "T-CIRCUIT-HW5",
+  "personal": false,
   "added_by_event": "E02"
  },
  {
   "id": "CAL-11",
-  "title": "생체역학 보고서 개인 제출 목표 (LearnUs 점검 전)",
+  "title": "[개인] 생체역학 보고서 제출 목표 (점검 전)",
   "start": "2026-12-14T21:00",
   "end": "2026-12-14T21:30",
   "location": "LearnUs",
   "owner": "me",
   "item_id": "T-BIOMECH-PROJ",
+  "personal": true,
   "added_by_event": "E06"
  }
 ]

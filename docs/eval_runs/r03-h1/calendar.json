@@ -106,22 +106,24 @@
  },
  {
   "id": "CAL-10",
-  "title": "회로이론 과제6 개인 목표 마감(LearnUs 제출)",
-  "start": "2026-12-17T17:00",
-  "end": "2026-12-17T18:00",
-  "location": "LearnUs 과제 게시판(온라인)",
+  "title": "회로이론 과제6 제출 마감 (LearnUs)",
+  "start": "2026-12-17T23:59",
+  "end": "2026-12-18T00:00",
+  "location": "LearnUs 과제 게시판",
   "owner": "me",
   "item_id": "T-CIRCUIT-HW6",
+  "personal": false,
   "added_by_event": "H13"
  },
  {
   "id": "CAL-11",
-  "title": "회로이론 과제6 공식 마감(LearnUs 23:59)",
-  "start": "2026-12-17T23:00",
-  "end": "2026-12-17T23:59",
-  "location": "LearnUs 과제 게시판(온라인)",
+  "title": "회로이론 과제6 완료 목표 (개인)",
+  "start": "2026-12-16T18:00",
+  "end": "2026-12-16T22:00",
+  "location": "미정 (개인 작업)",
   "owner": "me",
   "item_id": "T-CIRCUIT-HW6",
+  "personal": true,
   "added_by_event": "H13"
  }
 ]

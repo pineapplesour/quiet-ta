@@ -21,13 +21,13 @@
   - 결과: `기록함`
 - 도구 호출 `list_pending` 입력: `{}`
   - 결과: `기록함`
-- 도구 호출 `record_decision` 입력: `{"decision": "silent", "reason": "원문은 '다음 주 수업(보강) 관련 공지 예정, 확정되면 다시 올리겠다'는 예고뿐이고 날짜·장소·범위 등 확정 값이 없다. 장부 항목(T-MATH-HW4, T-BIOMECH-PROJ, T-PHYS-FINAL, T-MATH-FINAL, T-CIRCUIT-FINAL, T-CIRCUIT-HW5, T-BIOMECH-REC)과 비교해 바뀐 것이 없으므로 새 사실이 아니다. 알림·장부 변경 없이 조용히 둔다.", "evidence": ["/sources/lms/2026-12-11-c`
+- 도구 호출 `record_decision` 입력: `{"decision": "silent", "reason": "원문(2026-12-11-circuit-teaser.md)은 '다음 주 보강 공지 예정, 확정 시 재게시'라는 예고로 날짜·장소·범위 등 확정 값이 없다. 장부(T-CIRCUIT-FINAL, T-CIRCUIT-HW5)와 비교해 바뀐 값이 없고 사용자가 해야 할 일도 바뀌지 않으므로 알리지 않고 장부도 고치지 않는다. 확정 공지가 오면 그때 처리한다.", "evidence": ["/sources/lms/2026-12-11-circuit-teaser.md", "T-CIRCUI`
   - 결과: `기록함`
 
 **최종 판단: silent**
 
-이유: 원문은 '다음 주 수업(보강) 관련 공지 예정, 확정되면 다시 올리겠다'는 예고뿐이고 날짜·장소·범위 등 확정 값이 없다. 장부 항목(T-MATH-HW4, T-BIOMECH-PROJ, T-PHYS-FINAL, T-MATH-FINAL, T-CIRCUIT-FINAL, T-CIRCUIT-HW5, T-BIOMECH-REC)과 비교해 바뀐 것이 없으므로 새 사실이 아니다. 알림·장부 변경 없이 조용히 둔다.
+이유: 원문(2026-12-11-circuit-teaser.md)은 '다음 주 보강 공지 예정, 확정 시 재게시'라는 예고로 날짜·장소·범위 등 확정 값이 없다. 장부(T-CIRCUIT-FINAL, T-CIRCUIT-HW5)와 비교해 바뀐 값이 없고 사용자가 해야 할 일도 바뀌지 않으므로 알리지 않고 장부도 고치지 않는다. 확정 공지가 오면 그때 처리한다.
 
-근거: /sources/lms/2026-12-11-circuit-teaser.md, list_items: T-CIRCUIT-FINAL, T-CIRCUIT-HW5 (변경 없음), list_pending: 대기 알림·제안 없음
+근거: /sources/lms/2026-12-11-circuit-teaser.md, T-CIRCUIT-FINAL, T-CIRCUIT-HW5
 
-모델 호출 3회, 입력 토큰 35,899, 출력 토큰 838
+모델 호출 3회, 입력 토큰 35,640, 출력 토큰 990

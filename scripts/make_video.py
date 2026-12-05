@@ -35,8 +35,10 @@ def main(base, club):
     durs = {}
     for i, t in enumerate(narr):
         p = TMP / f"n{i:02d}.mp3"
-        if not p.exists() or os.environ.get("RETTS"):
+        key = TMP / f"n{i:02d}.txt"  # 나레이션 문장이 바뀌면 다시 합성(예전 음성 재사용 방지)
+        if not p.exists() or os.environ.get("RETTS") or not key.exists() or key.read_text(encoding="utf-8") != t:
             asyncio.run(tts(t, p))
+            key.write_text(t, encoding="utf-8")
         durs[str(i)] = round(dur(p) + PAD, 2)
     total = sum(durs.values())
     print("장면 길이", durs, "합계", round(total, 1), "초")

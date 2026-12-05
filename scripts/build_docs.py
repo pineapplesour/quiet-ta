@@ -213,12 +213,12 @@ render.py → report.html · schedule.md · calendar.ics · decisions.json</pre>
         hc = sum(e["correct"] for e in hev); ht = sum(e["total"] for e in hev)
         cells = "".join(f"<tr><td>{k}</td><td>{E(hexp['_why'].get(k, ''))[:60]}</td><td><span class='b {v}'>{L[v]}</span></td><td>{' '.join(f'<span class=\"b {g}\">{L.get(g, g)}</span>' for g in hper.get(k, []))}</td></tr>"
                         for k, v in sorted(hexp["default"].items()))
-        hold_html = (f"<h3>처음 보는 주간(홀드아웃) {hc}/{ht} = {hc / ht:.0%}</h3><p style='font-size:9pt'>개발에 쓰지 않은 기말 시험 주간 이벤트 14건과 기대 판단을 <b>별도 모델(claude-opus-5-5) 세션</b>이 프로필·초기 장부만 보고 만들었습니다(에이전트 프롬프트·코드 비공개, data/holdout/). 프롬프트를 고치지 않고 {len(holdout)}번 재생했습니다.</p>"
+        hold_html = (f"<h3>처음 보는 주간(홀드아웃) {hc}/{ht} = {hc / ht:.0%}</h3><p style='font-size:8.5pt;margin:1mm 0'>개발에 쓰지 않은 이벤트 14건과 기대 판단을 <b>별도 모델(claude-opus-5-5) 세션</b>이 프로필·초기 장부만 보고 만들었습니다(에이전트 프롬프트·코드 비공개, data/holdout/). 최종 코드로 {len(holdout)}번 재생. 홀드아웃을 보고 판단 규칙을 고친 적은 없습니다(사실 점검 코드 버그 1건만 여기서 발견).</p>"
                      f"<table class=sm><tr><th>id</th><th>출제자가 적은 기대 이유</th><th>기대</th><th>실제</th></tr>{cells}</table>")
     page(f"""<h2>5. 판단 정확성 - 기대 판단과 비교</h2>
 <p>같은 일주일(기본 프로필)을 처음부터 끝까지 {len(reps)}번 재생해, 이벤트마다 에이전트의 판단을 실행 전에 정한 기대 판단과 비교했습니다(<code>scripts/eval_decisions.py</code>).</p>
-<div class=k><div><b>{corr}/{tot}</b><span>기대 판단 일치 ({corr / tot:.1%})</span></div><div><b>{st_ok}/{st_tot}</b><span>내용 채점: 재생 뒤 장부·캘린더·발송함·사실 점검 정답(재생당 10항목)</span></div><div><b>{sum(len(e['record_mismatch']) for e in evals)}</b><span>판단 기록과 실제 행동 불일치</span></div></div>
-<p class=mut style="margin-top:-2mm">내용 채점 실패: {E('; '.join(f"{e['run']} {', '.join(e['state']['failed'])}" for e in evals if e.get('state') and e['state']['failed']) or '없음')}. 항목은 data/expected.json 의 final_state_default.</p>
+<div class=k><div><b>{corr}/{tot}</b><span>기대 판단 일치 ({corr / tot:.1%})</span></div><div><b>{st_ok}/{st_tot}</b><span>내용 채점(재생당 10항목)</span></div><div><b>{sum(len(e['record_mismatch']) for e in evals)}</b><span>판단 기록과 실제 행동 불일치</span></div></div>
+<p class=mut style="margin:-2mm 0 1mm;font-size:8pt">내용 채점 실패: {E('; '.join(f"{e['run']} {', '.join(e['state']['failed'])}" for e in evals if e.get('state') and e['state']['failed']) or '없음')}. 재생 뒤 장부·캘린더·발송함·알림 사실 점검이 정답과 맞는지(data/expected.json 의 final_state_default).</p>
 <table class=sm><tr><th>id</th><th>이벤트</th><th>기대</th><th>재생별 실제 판단</th><th>일치</th></tr>{trs}</table>
 <p class=mut>틀린 경우: {'; '.join(f"{E(r)} {E(w[0])} 기대 {L.get(w[1], w[1])}→실제 {L.get(w[2], w[2])}" for r, w in wrong_all) or '없음'}. 반복 실행 {', '.join(E(Path(r).name) for r in reps)}. 고치기 전 실행을 포함한 모든 재생의 원본은 docs/eval_runs/ 에 있습니다.</p>
 {hold_html}""")
@@ -300,10 +300,10 @@ render.py → report.html · schedule.md · calendar.ics · decisions.json</pre>
     # 10 기존 자산 / 한계 / 재현
     page(f"""<h2>9. 기존 자산과 새로 만든 범위, 알려진 한계, 재현</h2>
 <h3>기존 자산(가져다 쓴 것)</h3><ul><li>LangChain Deep Agents <code>create_deep_agent</code>: 계획·파일 도구(read_file, grep, write_file), FilesystemBackend, FilesystemPermission, interrupt_on(Human-in-the-loop), 체크포인터</li><li>langchain-anthropic ChatAnthropic, LangGraph InMemorySaver·Command(resume)</li></ul>
-<h3>이번에 새로 만든 것(대회 기간 개인 작업)</h3><ul><li>판단 절차 시스템 프롬프트, 사용자 도구 11개, 방해금지·중복 알림 차단·판단 누락/중복/불일치 표시, 장부-캘린더 자기 점검, 알림 날짜·시각 사실 점검 코드</li><li>이벤트 재생기(원문 도착 시점 통제, 승인 대본·대화형 승인, 방해금지 중 승인 요청 미룸), 추적 핸들러</li><li>예제 데이터: 프로필 4종, 초기 장부·캘린더, 원문 20개, 이벤트 16건, 기대 판단(+별도 모델이 만든 홀드아웃 14건)</li><li>보고서·변경점 일정표·ics 생성기, 판단 채점·개인화 비교·실행 기록 내보내기·데모 영상 스크립트</li></ul>
+<h3>이번에 새로 만든 것(대회 기간 개인 작업)</h3><ul><li>판단 절차 시스템 프롬프트, 사용자 도구 11개, 방해금지·중복 알림 차단·판단 누락/중복/불일치 표시, 장부-캘린더 자기 점검, 보내기 전 알림 날짜·시각 사실 점검, 깨진 도구 인자 복구 코드</li><li>이벤트 재생기(원문 도착 시점 통제, 승인 대본·대화형 승인, 방해금지 중 승인 요청 미룸), 추적 핸들러</li><li>예제 데이터: 프로필 4종, 초기 장부·캘린더, 원문 20개, 이벤트 16건, 기대 판단(+별도 모델이 만든 홀드아웃 14건)</li><li>보고서·변경점 일정표·ics 생성기, 판단 채점·개인화 비교·실행 기록 내보내기·데모 영상 스크립트</li></ul>
 <h3>알려진 한계</h3><ul><li>실제 LearnUs·Gmail·Google Calendar와 연동하지 않았습니다. 이벤트는 로컬 재생 또는 실시간 모드(<code>app.watch</code>: 폴더에 저장한 원문이 도착하는 순간 처리), 메일 발송은 outbox 기록, 캘린더는 로컬 JSON과 ics 내보내기입니다. 예제 공지·메일은 실제 형식을 본뜬 가상 데이터입니다.</li>
 <li>판단은 LLM이 하므로 같은 입력에도 결과가 드물게 달라집니다(5장). 코드는 기록-행동 불일치를 표시할 뿐 판단을 대신하지 않습니다.</li>
-<li>개발 중 고친 결함: 아침에 대기 알림을 전달하려 하면 그 대기 알림 자체와 "중복"으로 막히던 문제(E08), 거절된 뒤에도 "승인해 주세요"라고 알림을 보내던 문제(E11), 장부만 고치고 연결된 캘린더를 두던 문제(E06). 고치기 전 실행도 docs/eval_runs/에 남겼습니다.</li>
+<li>개발 중 고친 결함: 아침에 대기 알림을 전달하려 하면 그 대기 알림 자체와 "중복"으로 막히던 문제(E08), 거절된 뒤에도 "승인해 주세요"라고 알림을 보내던 문제(E11), 장부만 고치고 연결된 캘린더를 두던 문제(E06). 마지막 라운드에서는 자기 점검이 승인된 개인 목표 일정을 불일치로 잡던 문제, 틀린 시각이 든 알림이 나간 뒤에야 잡히던 사실 점검(→ 보내기 전 차단), 정정 알림을 중복으로 막던 문제(E13), 모델이 도구 인자를 섞어 보내 승인된 캘린더 추가가 실패하던 문제를 고쳤습니다. 고치기 전 실행도 docs/eval_runs/에 남겼습니다.</li>
 <li>승인 대기 상태는 메모리 체크포인터에 있어 프로세스를 끄면 사라집니다. 재생기는 같은 프로세스 안에서 승인을 받습니다.</li>
 <li>이벤트당 모델 호출 5~12회, 약 1분(claude-haiku-5-5). 사실 점검은 날짜·시각만 대조합니다. 장소·과목명이 틀린 알림은 막지 못하며, <code>own_times_ok</code>를 모델이 잘못 켜면 통과합니다.</li>
 <li>평가 규모가 작습니다: 개발 세트 16건(작성자 기대 판단), 홀드아웃 14건(별도 모델 세션이 출제했지만 같은 작성자의 지시문으로 만듦), 개인화 3쌍. 실제 사용자 실험은 하지 않았습니다.</li>

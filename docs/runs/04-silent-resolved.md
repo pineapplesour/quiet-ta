@@ -15,22 +15,22 @@
 ```
 
 - 도구 호출 `read_file` 입력: `{"file_path": "/sources/lms/2026-12-08-math-hw4-extend.md"}`
-  - 결과: `T-MATH-HW4 갱신: [{"at": "2026-12-08T09:20", "field": "due", "old": "2026-12-09T23:59", "new": "2026-12-11T23:59", "source": "sources/lms/2026-12-08-math-hw4-extend.md", "event_id": "E05", "reason": "LearnUs 담당교수 공지(12/08 09:20)로 과제4 마감 12/9 23:59 → 12/11 23:59 연장. 이미 제출(12/6 21:14)되어 상태는 유지."}]`
+  - 결과: `기록함`
 - 도구 호출 `get_profile` 입력: `{}`
-  - 결과: `T-MATH-HW4 갱신: [{"at": "2026-12-08T09:20", "field": "due", "old": "2026-12-09T23:59", "new": "2026-12-11T23:59", "source": "sources/lms/2026-12-08-math-hw4-extend.md", "event_id": "E05", "reason": "LearnUs 담당교수 공지(12/08 09:20)로 과제4 마감 12/9 23:59 → 12/11 23:59 연장. 이미 제출(12/6 21:14)되어 상태는 유지."}]`
+  - 결과: `기록함`
 - 도구 호출 `list_items` 입력: `{}`
-  - 결과: `T-MATH-HW4 갱신: [{"at": "2026-12-08T09:20", "field": "due", "old": "2026-12-09T23:59", "new": "2026-12-11T23:59", "source": "sources/lms/2026-12-08-math-hw4-extend.md", "event_id": "E05", "reason": "LearnUs 담당교수 공지(12/08 09:20)로 과제4 마감 12/9 23:59 → 12/11 23:59 연장. 이미 제출(12/6 21:14)되어 상태는 유지."}]`
+  - 결과: `기록함`
 - 도구 호출 `list_pending` 입력: `{}`
-  - 결과: `T-MATH-HW4 갱신: [{"at": "2026-12-08T09:20", "field": "due", "old": "2026-12-09T23:59", "new": "2026-12-11T23:59", "source": "sources/lms/2026-12-08-math-hw4-extend.md", "event_id": "E05", "reason": "LearnUs 담당교수 공지(12/08 09:20)로 과제4 마감 12/9 23:59 → 12/11 23:59 연장. 이미 제출(12/6 21:14)되어 상태는 유지."}]`
-- 도구 호출 `upsert_item` 입력: `{"item_id": "T-MATH-HW4", "due": "2026-12-11T23:59", "reason": "LearnUs 담당교수 공지(12/08 09:20)로 과제4 마감 12/9 23:59 → 12/11 23:59 연장. 이미 제출(12/6 21:14)되어 상태는 유지.", "source": "/sources/lms/2026-12-08-math-hw4-extend.md", "note": "제출 완료 상태. 마감 연장 공지는 이미 제출한 학생은 재제출 불필요라고 명시."}`
-  - 결과: `T-MATH-HW4 갱신: [{"at": "2026-12-08T09:20", "field": "due", "old": "2026-12-09T23:59", "new": "2026-12-11T23:59", "source": "sources/lms/2026-12-08-math-hw4-extend.md", "event_id": "E05", "reason": "LearnUs 담당교수 공지(12/08 09:20)로 과제4 마감 12/9 23:59 → 12/11 23:59 연장. 이미 제출(12/6 21:14)되어 상태는 유지."}]`
-- 도구 호출 `record_decision` 입력: `{"decision": "silent", "reason": "과제4는 12/6에 이미 제출 완료(프로필 이력·장부 status=submitted)이고, 공지도 제출자는 재제출이 필요 없다고 명시하므로 사용자가 해야 할 일이 바뀌지 않는다. 마감 값만 장부에 최신화(12/11 23:59)하고 알림·캘린더 제안은 하지 않는다.", "evidence": ["/sources/lms/2026-12-08-math-hw4-extend.md", "T-MATH-HW4 (status=submitted, submitted_at=2026-12-06T21`
-  - 결과: `T-MATH-HW4 갱신: [{"at": "2026-12-08T09:20", "field": "due", "old": "2026-12-09T23:59", "new": "2026-12-11T23:59", "source": "sources/lms/2026-12-08-math-hw4-extend.md", "event_id": "E05", "reason": "LearnUs 담당교수 공지(12/08 09:20)로 과제4 마감 12/9 23:59 → 12/11 23:59 연장. 이미 제출(12/6 21:14)되어 상태는 유지."}]`
+  - 결과: `기록함`
+- 도구 호출 `upsert_item` 입력: `{"item_id": "T-MATH-HW4", "due": "2026-12-11T23:59", "reason": "담당교수 공지로 과제4 마감 12/9 23:59 → 12/11 23:59 연장. 이미 12/6 제출 완료 상태라 사용자 행동은 없음(장부 최신화만).", "source": "/sources/lms/2026-12-08-math-hw4-extend.md"}`
+  - 결과: `기록함`
+- 도구 호출 `record_decision` 입력: `{"decision": "silent", "reason": "공학수학(2) 과제4 마감이 12/9 23:59에서 12/11 23:59로 연장됐지만, 사용자는 12/6에 이미 제출했고(제출 확인 메일, 장부 submitted) 제출을 다시 할 필요가 없다는 공지다. 사용자가 해야 할 일이 바뀌지 않으므로 알리지 않고 장부 마감일만 최신화했다.", "evidence": ["/sources/lms/2026-12-08-math-hw4-extend.md", "T-MATH-HW4 (status=submitted, submitted_at 202`
+  - 결과: `기록함`
 
 **최종 판단: silent**
 
-이유: 과제4는 12/6에 이미 제출 완료(프로필 이력·장부 status=submitted)이고, 공지도 제출자는 재제출이 필요 없다고 명시하므로 사용자가 해야 할 일이 바뀌지 않는다. 마감 값만 장부에 최신화(12/11 23:59)하고 알림·캘린더 제안은 하지 않는다.
+이유: 공학수학(2) 과제4 마감이 12/9 23:59에서 12/11 23:59로 연장됐지만, 사용자는 12/6에 이미 제출했고(제출 확인 메일, 장부 submitted) 제출을 다시 할 필요가 없다는 공지다. 사용자가 해야 할 일이 바뀌지 않으므로 알리지 않고 장부 마감일만 최신화했다.
 
-근거: /sources/lms/2026-12-08-math-hw4-extend.md, T-MATH-HW4 (status=submitted, submitted_at=2026-12-06T21:14), 프로필 history 2026-12-06 제출 완료
+근거: /sources/lms/2026-12-08-math-hw4-extend.md, T-MATH-HW4 (status=submitted, submitted_at 2026-12-06T21:14), 프로필 history 2026-12-06 제출 완료
 
-모델 호출 3회, 입력 토큰 33,269, 출력 토큰 1,289
+모델 호출 4회, 입력 토큰 46,423, 출력 토큰 1,151

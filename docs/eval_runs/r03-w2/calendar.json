@@ -116,22 +116,24 @@
  },
  {
   "id": "CAL-10",
-  "title": "회로이론 과제5 마감 (LearnUs 제출)",
+  "title": "회로이론 과제5 제출 마감 (LearnUs)",
   "start": "2026-12-11T20:00",
   "end": "2026-12-11T23:59",
-  "location": "LearnUs 과제 게시판 (온라인)",
+  "location": "LearnUs 과제 게시판 (온라인 제출)",
   "owner": "me",
   "item_id": "T-CIRCUIT-HW5",
+  "personal": false,
   "added_by_event": "E02"
  },
  {
   "id": "CAL-11",
-  "title": "[개인 목표] 생체역학 텀프로젝트 최종 보고서 제출",
-  "start": "2026-12-14T21:00",
-  "end": "2026-12-14T21:30",
+  "title": "[개인 목표] 생체역학 텀프로젝트 제출 (밤샘 방지, 시험 전날 밤 회피)",
+  "start": "2026-12-14T23:59",
+  "end": "2026-12-14T23:59",
   "location": "LearnUs",
   "owner": "me",
   "item_id": "T-BIOMECH-PROJ",
+  "personal": true,
   "added_by_event": "E06"
  }
 ]
